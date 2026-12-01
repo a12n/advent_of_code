@@ -1,0 +1,7 @@
+#!/usr/bin/gawk -E
+
+BEGIN {
+  PROCINFO["sorted_in"] = "@val_num_asc"
+}
+
+@include "01"

@@ -3,5 +3,5 @@
 @include "02"
 
 {
-  print travel_distance(waypoints)
+  print travel_distance(waypoints, 6)
 }

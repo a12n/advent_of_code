@@ -5,6 +5,7 @@
   gsub(/g/, 3)
   gsub(/b/, 4)
   gsub(/v/, 5)
+  gsub(/R/, 6)
 
   split($0, waypoints, "")
 

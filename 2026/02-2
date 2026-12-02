@@ -1,0 +1,12 @@
+#!/usr/bin/gawk -E
+
+{
+  gsub(/r/, "R")
+}
+
+@include "02"
+
+{
+  asort(waypoints, waypoints, "@val_num_desc")
+  print travel_distance(waypoints)
+}

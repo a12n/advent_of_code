@@ -2,15 +2,6 @@
 
 @include "02"
 
-BEGIN {
-  FS=""
-}
-
 {
-  for (i = 1; i <= NF; i++) {
-    dist = $i - wp
-    sum += (dist <= 0) ? (dist + 6) : dist
-    wp = $i
-  }
-  print sum
+  print travel_distance(waypoints)
 }

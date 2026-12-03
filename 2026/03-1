@@ -2,17 +2,13 @@
 
 @include "03"
 
-END {
-  for (key in grid) {
-    split(key, pos, SUBSEP)
-    max_side = min(grid_size - pos[1], grid_size - pos[2])
-    for (side = 1; side <= max_side; side++) {
-      if ((pos[1], pos[2] + side) in grid &&
-          (pos[1] + side, pos[2] + side) in grid &&
-          (pos[1] + side, pos[2]) in grid) {
-        n_squares++
-      }
+function n_squares(row, col,  n) {
+  for (side = 1; side <= min(grid_size - row, grid_size - col); side++) {
+    if ((row, col + side) in grid &&
+        (row + side, col) in grid &&
+        (row + side, col + side) in grid) {
+      n++
     }
   }
-  print n_squares
+  return n
 }

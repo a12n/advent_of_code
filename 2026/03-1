@@ -1,0 +1,17 @@
+#!/usr/bin/gawk -E
+
+@include "03"
+
+END {
+  for (key in grid) {
+    split(key, pos, SUBSEP)
+    for (k = 1; k <= min(size - pos[1], size - pos[2]); k++) {
+      if ((pos[1], pos[2] + k) in grid &&
+          (pos[1] + k, pos[2] + k) in grid &&
+          (pos[1] + k, pos[2]) in grid) {
+        n_squares++
+      }
+    }
+  }
+  print n_squares
+}

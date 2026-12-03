@@ -10,5 +10,5 @@ BEGIN {
       grid[NR, col] = ""
     }
   }
-  size = max(max(size, NR), NF)
+  grid_size = max(max(grid_size, NR), NF)
 }

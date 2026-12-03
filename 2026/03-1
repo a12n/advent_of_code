@@ -5,7 +5,8 @@
 END {
   for (key in grid) {
     split(key, pos, SUBSEP)
-    for (side = 1; side <= min(grid_size - pos[1], grid_size - pos[2]); side++) {
+    max_side = min(grid_size - pos[1], grid_size - pos[2])
+    for (side = 1; side <= max_side; side++) {
       if ((pos[1], pos[2] + side) in grid &&
           (pos[1] + side, pos[2] + side) in grid &&
           (pos[1] + side, pos[2]) in grid) {

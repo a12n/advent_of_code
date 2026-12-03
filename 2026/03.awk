@@ -1,3 +1,5 @@
+@include "aoc"
+
 BEGIN {
   FS=""
 }
@@ -8,4 +10,5 @@ BEGIN {
       grid[NR, col] = ""
     }
   }
+  size = max(max(size, NR), NF)
 }

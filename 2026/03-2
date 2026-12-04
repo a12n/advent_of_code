@@ -49,7 +49,7 @@
 # ....B...
 # .C......
 
-function n_squares(row, col, _n) { # A
+function n_squares(row, col,		n) { # A
   for (row2 = row; row2 <= n_rows; row2++) {
     for (col2 = col + 1; col2 <= n_cols; col2++) {
       if (!((row2, col2) in grid)) { # B
@@ -73,8 +73,8 @@ function n_squares(row, col, _n) { # A
         continue
       }
 
-      _n++
+      n++
     }
   }
-  return _n
+  return n
 }

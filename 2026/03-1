@@ -9,8 +9,12 @@
 # .....
 # D...C
 
-function n_squares(row, col, side) { # A
-  return int((row, col + side) in grid && # B
-             (row + side, col + side) in grid && # C
-             (row + side, col) in grid) # D
+function n_squares(row, col, _n) { # A
+  for (col2 = col + 1; col2 <= n_cols; col2++) {
+    side = col2 - col
+    _n += int((row, col2) in grid && # B
+              (row + side, col2) in grid && # C
+              (row + side, col) in grid) # D
+  }
+  return _n
 }

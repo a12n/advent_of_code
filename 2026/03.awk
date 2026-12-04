@@ -5,20 +5,23 @@ BEGIN {
 }
 
 {
+  row = NR
   for (col = 1; col <= NF; col++) {
     if ($col == "#") {
-      grid[NR, col] = ""
+      grid[row, col] = ""
     }
   }
-  grid_size = max(max(grid_size, NR), NF)
+  n_rows = NR
+  n_cols = max(n_cols, NF)
 }
 
 END {
-  for (key in grid) {
-    split(key, pos, SUBSEP)
-    max_side = max(grid_size - pos[1], 2 * (grid_size - pos[2]))
-    for (side = 1; side <= max_side; side++) {
-      n += n_squares(pos[1], pos[2], side)
+  for (row = 1; row <= n_rows - 1; row++) {
+    for (col = 1; col <= n_cols - 1; col++) {
+      if (!((row, col) in grid)) {
+        continue
+      }
+      n += n_squares(row, col)
     }
   }
   print n

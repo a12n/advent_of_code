@@ -49,10 +49,10 @@
 # ....B...
 # .C......
 
-function n_squares(row, col, _n) {
+function n_squares(row, col, _n) { # A
   for (row2 = row; row2 <= n_rows; row2++) {
     for (col2 = col + 1; col2 <= n_cols; col2++) {
-      if (!((row2, col2) in grid)) {
+      if (!((row2, col2) in grid)) { # B
         continue
       }
 
@@ -63,13 +63,13 @@ function n_squares(row, col, _n) {
 
       rot_cw(dir, dir)
       axpy(1, dir, pos)
-      if (!((pos[2], pos[1]) in grid)) {
+      if (!((pos[2], pos[1]) in grid)) { # C
         continue
       }
 
       rot_cw(dir, dir)
       axpy(1, dir, pos)
-      if (!((pos[2], pos[1]) in grid)) {
+      if (!((pos[2], pos[1]) in grid)) { # D
         continue
       }
 

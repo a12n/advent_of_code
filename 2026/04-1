@@ -22,7 +22,7 @@ function unify(pat, str, _i, _char, _ans) {
   return _ans
 }
 
-function can_produce(pattern, barcode) {
+function unify_repeat(pattern, barcode) {
   pattern_len = length(pattern)
   barcode_len = length(barcode)
   if (barcode_len == 0) {
@@ -31,19 +31,19 @@ function can_produce(pattern, barcode) {
     pattern_len = barcode_len
   }
   pattern = substr(pattern, 1, pattern_len)
-  print "can_produce", pattern, barcode > "/dev/stderr"
+  print "unify_repeat", pattern, barcode > "/dev/stderr"
   pattern = unify(pattern, substr(barcode, 1, pattern_len))
   if (!pattern) {
-    print "can_produce", 0 > "/dev/stderr"
+    print "unify_repeat", 0 > "/dev/stderr"
     return 0
   }
-  return can_produce(pattern, substr(barcode, pattern_len + 1))
+  return unify_repeat(pattern, substr(barcode, pattern_len + 1))
 }
 
 function required_instructions(barcode, _n) {
   print "required_instructions", barcode > "/dev/stderr"
   for (_n = 1; _n < length(barcode); _n++) {
-    if (can_produce(substr(barcode, 1, _n), substr(barcode, _n + 1))) {
+    if (unify_repeat(substr(barcode, 1, _n), substr(barcode, _n + 1))) {
       return _n
     }
   }

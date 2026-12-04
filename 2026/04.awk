@@ -12,14 +12,11 @@ function unify(pat, str,		i, n, c, ans) {
   n = length(str)
   for (i = 1; i <= n; i++) {
     if (!(c = unify1(substr(pat, i, 1), substr(str, i, 1)))) {
-      ans = ""
-      break
+      return ""
     }
     ans = ans c
   }
-  ans = ans substr(pat, n + 1)
-  printf "unify \"%s\" \"%s\" = \"%s\"\n", pat, str, ans > "/dev/stderr"
-  return ans
+  return ans substr(pat, n + 1)
 }
 
 function unify_repeat(pat, str,		patn, strn) {

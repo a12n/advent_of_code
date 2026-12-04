@@ -17,10 +17,10 @@ function asum(x) {
   return abs(x[1]) + abs(x[2])
 }
 
-function rot(x, y, c, s, _tmp) {
-  _tmp = x[1]
+function rot(x, y, c, s,		tmp) {
+  tmp = x[1]
   y[1] =  c * x[1] + s * x[2]
-  y[2] = -s * _tmp + c * x[2]
+  y[2] = -s * tmp + c * x[2]
 }
 
 function rot_ccw(x, y) {

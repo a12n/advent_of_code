@@ -1,0 +1,80 @@
+#!/usr/bin/gawk -E
+
+# 564 2
+# 556 3
+# 592 4
+# 580 5
+# 610 6
+# 556 7
+# 548 8
+
+# 6 colors
+# 6**8 = 1679616
+
+# ?rv
+# "" ?rv
+# ? rv
+# ? v
+# ?v
+
+# BEGIN {
+#   FS=""
+# }
+
+function unify(pattern, barcode, _i, _n, _pc, _bc, _ans) {
+  _n = length(pattern)
+  for (_i = 1; _i <= _n; _i++) {
+    _pc = substr(pattern, _i, 1)
+    _bc = substr(barcode, _i, 1)
+    if (_bc == "?") {
+      _ans = _ans _pc
+    } else {
+      if (_pc == "?") {
+        _ans = _ans _bc
+      } else if (_pc == _bc) {
+        _ans = _ans _pc
+      } else {
+        _ans = ""
+        break
+      }
+    }
+  }
+  print "unify", pattern, barcode, "=", _ans > "/dev/stderr"
+  return _ans
+}
+
+function can_produce(pattern, barcode) {
+  pattern_len = length(pattern)
+  barcode_len = length(barcode)
+  if (barcode_len == 0) {
+    return 1
+  } else if (barcode_len < pattern_len) {
+    pattern_len = barcode_len
+  }
+  pattern = substr(pattern, 1, pattern_len)
+  print "can_produce", pattern, barcode > "/dev/stderr"
+  pattern = unify(pattern, substr(barcode, 1, pattern_len))
+  if (!pattern) {
+    print "can_produce", 0 > "/dev/stderr"
+    return 0
+  }
+  return can_produce(pattern, substr(barcode, pattern_len + 1))
+}
+
+function required_instructions(barcode, _n) {
+  print "required_instructions", barcode > "/dev/stderr"
+  for (_n = 1; _n < length(barcode); _n++) {
+    if (can_produce(substr(barcode, 1, _n), substr(barcode, _n + 1))) {
+      return _n
+    }
+  }
+  return length(barcode)
+}
+
+{
+  total += required_instructions($0)
+}
+
+END {
+  print total
+}

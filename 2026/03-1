@@ -2,8 +2,15 @@
 
 @include "03"
 
-function n_squares(row, col, side) {
-  return ((row, col + side) in grid &&
-          (row + side, col) in grid &&
-          (row + side, col + side) in grid) ? 1 : 0
+# side=4
+# A...B
+# .....
+# .....
+# .....
+# D...C
+
+function n_squares(row, col, side) { # A
+  return int((row, col + side) in grid && # B
+             (row + side, col + side) in grid && # C
+             (row + side, col) in grid) # D
 }

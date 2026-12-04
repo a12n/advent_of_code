@@ -10,16 +10,18 @@ function unify1(pat, str) {
   }
 }
 
-function unify(pat, str, _i, _char, _ans) {
-  for (_i = 1; _i <= length(str); _i++) {
-    if (!(_char = unify1(substr(pat, _i, 1), substr(str, _i, 1)))) {
-      _ans = ""
+function unify(pat, str,		i, n, c, ans) {
+  n = length(str)
+  for (i = 1; i <= n; i++) {
+    if (!(c = unify1(substr(pat, i, 1), substr(str, i, 1)))) {
+      ans = ""
       break
     }
-    _ans = _ans _char
+    ans = ans c
   }
-  printf "unify \"%s\" \"%s\" = \"%s\"\n", pat, str, _ans > "/dev/stderr"
-  return _ans
+  ans = ans substr(pat, n + 1)
+  printf "unify \"%s\" \"%s\" = \"%s\"\n", pat, str, ans > "/dev/stderr"
+  return ans
 }
 
 function unify_repeat(pattern, barcode) {

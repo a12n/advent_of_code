@@ -3,7 +3,7 @@
 @include "04"
 
 {
-  total += shortest_pattern($0)
+  total += length(shortest_pattern($0))
 }
 
 END {

@@ -8,5 +8,5 @@ BEGIN {
 
 {
   gsub(/[[:space:]]/, "")
-  print shortest_pattern($0)
+  print length(shortest_pattern($0))
 }

@@ -21,27 +21,27 @@ function unify(pat, str,		i, n, c, ans) {
 
 function unify_repeat(pat, str,		patn, strn) {
   if ((strn = length(str)) == 0) {
-    return 1
+    return pat
   }
 
   if ((patn = length(pat)) > strn) {
     patn = strn
   }
 
-  if (!(pat = unify(substr(pat, 1, patn), substr(str, 1, patn)))) {
-    return 0
+  if (!(pat = unify(pat, substr(str, 1, patn)))) {
+    return ""
   }
 
   return unify_repeat(pat, substr(str, patn + 1))
 }
 
-function shortest_pattern(str, _n) {
-  for (_n = 1; _n < length(str); _n++) {
-    if (unify_repeat(substr(str, 1, _n), substr(str, _n + 1))) {
-      printf "shortest_pattern \"%s\" = %d\n", str, _n > "/dev/stderr"
-      return _n
+function shortest_pattern(str,		n, ans) {
+  for (n = 1; n < length(str); n++) {
+    if ((ans = unify_repeat(substr(str, 1, n), substr(str, n + 1)))) {
+      printf "shortest_pattern \"%s\" = \"%s\" %d\n", str, ans, n > "/dev/stderr"
+      return ans
     }
   }
   printf "shortest_pattern \"%s\"\n", str > "/dev/stderr"
-  return length(str)
+  return str
 }

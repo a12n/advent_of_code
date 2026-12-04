@@ -1,0 +1,12 @@
+#!/usr/bin/gawk -E
+
+@include "04"
+
+BEGIN {
+  RS=""
+}
+
+{
+  gsub(/[[:space:]]/, "")
+  print shortest_pattern($0)
+}

@@ -40,18 +40,19 @@ function unify_repeat(pattern, barcode) {
   return unify_repeat(pattern, substr(barcode, pattern_len + 1))
 }
 
-function required_instructions(barcode, _n) {
-  print "required_instructions", barcode > "/dev/stderr"
-  for (_n = 1; _n < length(barcode); _n++) {
-    if (unify_repeat(substr(barcode, 1, _n), substr(barcode, _n + 1))) {
+function shortest_pattern(str, _n) {
+  for (_n = 1; _n < length(str); _n++) {
+    if (unify_repeat(substr(str, 1, _n), substr(str, _n + 1))) {
+      printf "shortest_pattern \"%s\" = %d\n", str, _n > "/dev/stderr"
       return _n
     }
   }
-  return length(barcode)
+  printf "shortest_pattern \"%s\"\n", str > "/dev/stderr"
+  return length(str)
 }
 
 {
-  total += required_instructions($0)
+  total += shortest_pattern($0)
 }
 
 END {

@@ -1,45 +1,24 @@
 #!/usr/bin/gawk -E
 
-# 564 2
-# 556 3
-# 592 4
-# 580 5
-# 610 6
-# 556 7
-# 548 8
-
-# 6 colors
-# 6**8 = 1679616
-
-# ?rv
-# "" ?rv
-# ? rv
-# ? v
-# ?v
-
-# BEGIN {
-#   FS=""
-# }
-
-function unify(pattern, barcode, _i, _n, _pc, _bc, _ans) {
-  _n = length(pattern)
-  for (_i = 1; _i <= _n; _i++) {
-    _pc = substr(pattern, _i, 1)
-    _bc = substr(barcode, _i, 1)
-    if (_bc == "?") {
-      _ans = _ans _pc
-    } else {
-      if (_pc == "?") {
-        _ans = _ans _bc
-      } else if (_pc == _bc) {
-        _ans = _ans _pc
-      } else {
-        _ans = ""
-        break
-      }
-    }
+function unify1(pat, str) {
+  if (str == "?" || pat == str) {
+    return pat
+  } else if (pat == "?") {
+    return str
+  } else {
+    return ""
   }
-  print "unify", pattern, barcode, "=", _ans > "/dev/stderr"
+}
+
+function unify(pat, str, _i, _char, _ans) {
+  for (_i = 1; _i <= length(str); _i++) {
+    if (!(_char = unify1(substr(pat, _i, 1), substr(str, _i, 1)))) {
+      _ans = ""
+      break
+    }
+    _ans = _ans _char
+  }
+  printf "unify \"%s\" \"%s\" = \"%s\"\n", pat, str, _ans > "/dev/stderr"
   return _ans
 }
 

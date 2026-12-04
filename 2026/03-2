@@ -1,6 +1,7 @@
 #!/usr/bin/gawk -E
 
 @include "03"
+@include "blas"
 
 # side=3 rot=0
 # ..A..B
@@ -48,11 +49,32 @@
 # ....B...
 # .C......
 
-function n_squares(row, col, side,  n) { # A
-  for (rot = 0; rot < side; rot++) {
-    n += int((row + rot, col + side - rot) in grid && # B
-             (row + side, col + side - 2 * rot) in grid && # C
-             (row + side - rot, col - rot) in grid) # D
+function n_squares(row, col, _n) {
+  for (row2 = row; row2 <= n_rows; row2++) {
+    for (col2 = col + 1; col2 <= n_cols; col2++) {
+      if (!((row2, col2) in grid)) {
+        continue
+      }
+
+      pos[1] = col2
+      pos[2] = row2
+      dir[1] = pos[1] - col
+      dir[2] = pos[2] - row
+
+      rot_cw(dir, dir)
+      axpy(1, dir, pos)
+      if (!((pos[2], pos[1]) in grid)) {
+        continue
+      }
+
+      rot_cw(dir, dir)
+      axpy(1, dir, pos)
+      if (!((pos[2], pos[1]) in grid)) {
+        continue
+      }
+
+      _n++
+    }
   }
-  return n
+  return _n
 }

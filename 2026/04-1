@@ -24,22 +24,20 @@ function unify(pat, str,		i, n, c, ans) {
   return ans
 }
 
-function unify_repeat(pattern, barcode) {
-  pattern_len = length(pattern)
-  barcode_len = length(barcode)
-  if (barcode_len == 0) {
+function unify_repeat(pat, str,		patn, strn) {
+  if ((strn = length(str)) == 0) {
     return 1
-  } else if (barcode_len < pattern_len) {
-    pattern_len = barcode_len
   }
-  pattern = substr(pattern, 1, pattern_len)
-  print "unify_repeat", pattern, barcode > "/dev/stderr"
-  pattern = unify(pattern, substr(barcode, 1, pattern_len))
-  if (!pattern) {
-    print "unify_repeat", 0 > "/dev/stderr"
+
+  if ((patn = length(pat)) > strn) {
+    patn = strn
+  }
+
+  if (!(pat = unify(substr(pat, 1, patn), substr(str, 1, patn)))) {
     return 0
   }
-  return unify_repeat(pattern, substr(barcode, pattern_len + 1))
+
+  return unify_repeat(pat, substr(str, patn + 1))
 }
 
 function shortest_pattern(str, _n) {

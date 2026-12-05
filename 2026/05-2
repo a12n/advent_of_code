@@ -1,0 +1,35 @@
+#!/usr/bin/gawk -E
+
+@include "05"
+
+function stop(n_press, screen) {
+  return n_press == 3
+}
+
+# function stop(n_press, screen) {
+#   return screen > 9999
+# }
+
+function button_presses(numbers, screen, n_press, pressed,		button, screen2) {
+  print "button_presses", "screen", screen, "n_press", n_press, "pressed", pressed, "numbers", length(numbers)
+
+  numbers[screen] = ""
+
+  if (stop(n_press, screen)) {
+    print "button_presses", "stop", n_press, screen
+    return
+  }
+
+  for (button = 1; button <= NF; button++) {
+    button_presses(numbers, eval($button, screen), n_press + 1, pressed $button)
+  }
+}
+
+{
+  delete numbers
+  button_presses(numbers, 0)
+  for (n in numbers) {
+    sum += n
+  }
+  print sum
+}

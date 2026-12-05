@@ -8,19 +8,19 @@
   print sum
 }
 
-function button_presses(numbers, screen, n_press,		memo, button) {
+function button_presses(numbers, screen, n_press,		seen, button) {
   if (must_stop(n_press, screen)) {
     return
   }
   numbers[screen] = ""
   for (button = 1; button <= NF; button++) {
     if (n_press > 3) {
-      if ((screen, button) in memo) {
+      if ((screen, button) in seen) {
         continue
       }
-      memo[screen, button] = ""
+      seen[screen, button] = ""
     }
-    button_presses(numbers, eval($button, screen), n_press + 1, memo)
+    button_presses(numbers, eval($button, screen), n_press + 1, seen)
   }
 }
 

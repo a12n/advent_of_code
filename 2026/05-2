@@ -2,33 +2,6 @@
 
 @include "05"
 
-# function stop(n_press, screen) {
-#   return n_press == 3
-# }
-
 function must_stop(n_press, screen) {
   return screen > 9999
-}
-
-function button_presses(numbers, screen, n_press,		memo, button) {
-  if (must_stop(n_press, screen)) {
-    return
-  }
-
-  numbers[screen] = ""
-
-  for (button = 1; button <= NF; button++) {
-    if (n_press > 3) {
-      if ((screen, button) in memo) {
-        continue
-      }
-      memo[screen, button] = ""
-    }
-
-    button_presses(numbers, eval($button, screen), n_press + 1, memo)
-  }
-}
-
-NR == 1 {
-  button_presses(numbers, 0, 0)
 }

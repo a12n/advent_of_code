@@ -26,15 +26,12 @@ function eval(expr, n,		m, o) {
   for (b1 = 1; b1 <= NF; b1++) {
     n1 = eval($b1, 0)
     print $b1, n1
-    total += n1
     for (b2 = 1; b2 <= NF; b2++) {
       n2 = eval($b2, n1)
       print $b1 $b2, n1, n2
-      total += n2
       for (b3 = 1; b3 <= NF; b3++) {
         n3 = eval($b3, n2)
         print $b1 $b2 $b3, n3
-        total += n3
       }
     }
   }

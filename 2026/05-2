@@ -7,41 +7,26 @@
 # }
 
 function must_stop(n_press, screen) {
-  print "must_stop", n_press, screen, screen > 9999
   return screen > 9999
 }
 
-# cache[screen, button] = screen2
 function button_presses(numbers, screen, n_press,		memo, button) {
-  print "screen", screen, "n_press", n_press, "numbers", length(numbers), "memo", (isarray(memo) ? length(memo) : -1)
-
-  if ((_flag = must_stop(n_press, screen))) {
-    print "stop flag", _flag
+  if (must_stop(n_press, screen)) {
     return
   }
-  print "stop flag", _flag
 
-  print "add", screen
   numbers[screen] = ""
 
   for (button = 1; button <= NF; button++) {
     if ((screen, button) in memo) {
-      print "memo", "in", screen, $button
       continue
     }
 
-    screen2 = eval($button, screen)
-    if (screen2 > 9999) {
-      print "screen2 > 9999"
-      continue
-    }
-    print "memo", "add", screen, $button, screen2
-    memo[screen, button] = screen2
-    button_presses(numbers, screen2, n_press + 1, memo)
+    memo[screen, button] = ""
+    button_presses(numbers, eval($button, screen), n_press + 1, memo)
   }
 }
 
 NR == 1 {
   button_presses(numbers, 0, 0)
-  # 22077
 }

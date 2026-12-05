@@ -1,12 +1,27 @@
-function oct(n,		m, o) {
-  m = 1
-  o = 0
-  while (n != 0) {
-    o += m * (n % 8)
-    m *= 10
-    n = int(n / 8)
+{
+  delete numbers
+  button_presses(numbers, 0, 0)
+  sum = 0
+  for (n in numbers) {
+    sum += n
   }
-  return o
+  print sum
+}
+
+function button_presses(numbers, screen, n_press,		memo, button) {
+  if (must_stop(n_press, screen)) {
+    return
+  }
+  numbers[screen] = ""
+  for (button = 1; button <= NF; button++) {
+    if (n_press > 3) {
+      if ((screen, button) in memo) {
+        continue
+      }
+      memo[screen, button] = ""
+    }
+    button_presses(numbers, eval($button, screen), n_press + 1, memo)
+  }
 }
 
 function eval(expr, n,		m) {
@@ -27,28 +42,13 @@ function eval(expr, n,		m) {
   exit 1
 }
 
-function button_presses(numbers, screen, n_press,		memo, button) {
-  if (must_stop(n_press, screen)) {
-    return
+function oct(n,		m, o) {
+  m = 1
+  o = 0
+  while (n != 0) {
+    o += m * (n % 8)
+    m *= 10
+    n = int(n / 8)
   }
-  numbers[screen] = ""
-  for (button = 1; button <= NF; button++) {
-    if (n_press > 3) {
-      if ((screen, button) in memo) {
-        continue
-      }
-      memo[screen, button] = ""
-    }
-    button_presses(numbers, eval($button, screen), n_press + 1, memo)
-  }
-}
-
-{
-  delete numbers
-  button_presses(numbers, 0, 0)
-  sum = 0
-  for (n in numbers) {
-    sum += n
-  }
-  print sum
+  return o
 }

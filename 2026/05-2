@@ -2,34 +2,46 @@
 
 @include "05"
 
-function stop(n_press, screen) {
-  return n_press == 3
-}
-
 # function stop(n_press, screen) {
-#   return screen > 9999
+#   return n_press == 3
 # }
 
-function button_presses(numbers, screen, n_press, pressed,		button, screen2) {
-  print "button_presses", "screen", screen, "n_press", n_press, "pressed", pressed, "numbers", length(numbers)
+function must_stop(n_press, screen) {
+  print "must_stop", n_press, screen, screen > 9999
+  return screen > 9999
+}
 
-  numbers[screen] = ""
+# cache[screen, button] = screen2
+function button_presses(numbers, screen, n_press,		memo, button) {
+  print "screen", screen, "n_press", n_press, "numbers", length(numbers), "memo", (isarray(memo) ? length(memo) : -1)
 
-  if (stop(n_press, screen)) {
-    print "button_presses", "stop", n_press, screen
+  if ((_flag = must_stop(n_press, screen))) {
+    print "stop flag", _flag
     return
   }
+  print "stop flag", _flag
+
+  print "add", screen
+  numbers[screen] = ""
 
   for (button = 1; button <= NF; button++) {
-    button_presses(numbers, eval($button, screen), n_press + 1, pressed $button)
+    if ((screen, button) in memo) {
+      print "memo", "in", screen, $button
+      continue
+    }
+
+    screen2 = eval($button, screen)
+    if (screen2 > 9999) {
+      print "screen2 > 9999"
+      continue
+    }
+    print "memo", "add", screen, $button, screen2
+    memo[screen, button] = screen2
+    button_presses(numbers, screen2, n_press + 1, memo)
   }
 }
 
-{
-  delete numbers
-  button_presses(numbers, 0)
-  for (n in numbers) {
-    sum += n
-  }
-  print sum
+NR == 1 {
+  button_presses(numbers, 0, 0)
+  # 22077
 }

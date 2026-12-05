@@ -2,7 +2,7 @@
 
 @include "05"
 
-{
+NR == 1 {
   for (first = 1; first <= NF; first++) {
     one = eval($first, 0)
     if (!(one in seen)) {

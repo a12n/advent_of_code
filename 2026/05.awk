@@ -19,3 +19,14 @@ function eval(expr, n,		m, o) {
   }
   exit 1
 }
+
+BEGIN {
+  delete numbers
+}
+
+END {
+  for (n in numbers) {
+    sum += n
+  }
+  print sum
+}

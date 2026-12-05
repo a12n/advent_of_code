@@ -5,24 +5,14 @@
 NR == 1 {
   for (first = 1; first <= NF; first++) {
     one = eval($first, 0)
-    if (!(one in seen)) {
-      total += one
-      seen[one] = $first
-    }
+    numbers[one] = $first
     for (second = 1; second <= NF; second++) {
       two = eval($second, one)
-      if (!(two in seen)) {
-        total += two
-        seen[two] = $first $second
-      }
+      numbers[two] = $first $second
       for (third = 1; third <= NF; third++) {
         three = eval($third, two)
-        if (!(three in seen)) {
-          total += three
-          seen[three] = $first $second $third
-        }
+        numbers[three] = $first $second $third
       }
     }
   }
-  print total
 }

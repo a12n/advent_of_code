@@ -31,9 +31,7 @@ function button_presses(numbers, screen, n_press,		memo, button) {
   if (must_stop(n_press, screen)) {
     return
   }
-
   numbers[screen] = ""
-
   for (button = 1; button <= NF; button++) {
     if (n_press > 3) {
       if ((screen, button) in memo) {
@@ -41,14 +39,14 @@ function button_presses(numbers, screen, n_press,		memo, button) {
       }
       memo[screen, button] = ""
     }
-
     button_presses(numbers, eval($button, screen), n_press + 1, memo)
   }
 }
 
-NR == 1 {
-  numbers[0] = ""
+{
+  delete numbers
   button_presses(numbers, 0, 0)
+  sum = 0
   for (n in numbers) {
     sum += n
   }

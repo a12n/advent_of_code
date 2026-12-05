@@ -18,11 +18,13 @@ function button_presses(numbers, screen, n_press,		memo, button) {
   numbers[screen] = ""
 
   for (button = 1; button <= NF; button++) {
-    if ((screen, button) in memo) {
-      continue
+    if (n_press > 3) {
+      if ((screen, button) in memo) {
+        continue
+      }
+      memo[screen, button] = ""
     }
 
-    memo[screen, button] = ""
     button_presses(numbers, eval($button, screen), n_press + 1, memo)
   }
 }

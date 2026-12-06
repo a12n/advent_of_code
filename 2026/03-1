@@ -12,9 +12,11 @@
 function n_squares(row, col,		n) { # A
   for (col2 = col + 1; col2 <= n_cols; col2++) {
     side = col2 - col
-    n += int((row, col2) in grid && # B
-             (row + side, col2) in grid && # C
-             (row + side, col) in grid) # D
+    row2 = row + side
+    n += int((col2 in grid[row]) && # B
+             (row2 in grid &&
+              (col2 in grid[row2] && # C
+               col in grid[row2])))  # D
   }
   return n
 }

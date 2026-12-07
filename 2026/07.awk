@@ -55,8 +55,7 @@ function fmt_between(x) {
   print fmt_between($1) > "/dev/stderr"
 }
 
-
-function locate(x, p,		y, q, z, r) {
+function locate(x, p,		y, q, z) {
   if (x in at) {
     print "locate:", fmt_at(x) > "/dev/stderr"
     copy(at[x], p)

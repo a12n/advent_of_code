@@ -1,0 +1,36 @@
+#!/usr/bin/gawk -E
+
+@include "06"
+
+ENDFILE {
+  # Start at any corner node
+  for (u in edges) {
+    if (length(edges[u]) == 2) {
+      break
+    }
+  }
+  if (!u) exit 1
+
+  # Since it's "square grid of lights"
+  mid = int(sqrt(length(edges)) / 2)
+  for (; mid != 0; mid--) {
+    for (v in edges[u]) {
+      break
+    }
+    if (!v) exit 1
+
+    for (w in edges[u]) {
+      if (w != v) {
+        break
+      }
+    }
+    if (!w) exit 1
+
+    remove_node(edges, u)
+    u = diagonal(edges, u, v, w)
+    remove_node(edges, v)
+    remove_node(edges, w)
+  }
+
+  print u
+}

@@ -21,8 +21,8 @@ function fmt_from(x, y) {
   return "from " x " = " y " + " fmt_pos(from[x][y])
 }
 
-function fmt_between(x) {
-  return "between " x " = 1/2 " between[x][1] " + 1/2 " between[x][2]
+function fmt_between(x, y, z) {
+  return "between " x " = 1/2 " x " + 1/2 " y
 }
 
 function fmt_lincomb(x, y, z) {
@@ -55,9 +55,8 @@ function fmt_lincomb(x, y, z) {
 # F
 # C
 /between/ {
-  between[$1][1] = $3
-  between[$1][2] = $4
-  print fmt_between($1) > "/dev/stderr"
+  between[$1][$3][$4] = ""
+  print fmt_between($1, $3, $4) > "/dev/stderr"
 }
 
 function locate(x, p,		path, y, q, z) {
@@ -67,6 +66,7 @@ function locate(x, p,		path, y, q, z) {
   } else {
     path = path "<" x ">"
   }
+
   if (x in at) {
     print "locate" path ":", fmt_at(x) > "/dev/stderr"
     copy(at[x], p)
@@ -84,14 +84,19 @@ function locate(x, p,		path, y, q, z) {
     }
   }
 
+  # TODO: Merge with lincomb
   if (x in between) {
-    print "locate" path ":", fmt_between(x) > "/dev/stderr"
-    if (locate(between[x][1], p, path) &&
-        locate(between[x][2], q, path)) {
-      axpy(1, q, p)
-      scal(1/2, p)
-      copy(p, at[x])
-      return 1
+    for (y in between[x]) {
+      for (z in between[x][y]) {
+        print "locate" path ":", fmt_between(x, y, z) > "/dev/stderr"
+        if (locate(y, p, path) &&
+            locate(z, q, path)) {
+          axpy(1, q, p)
+          scal(1/2, p)
+          copy(p, at[x])
+          return 1
+        }
+      }
     }
   }
 

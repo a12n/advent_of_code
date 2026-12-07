@@ -1,0 +1,9 @@
+#!/usr/bin/gawk -E
+
+@include "07"
+
+ENDFILE {
+  delete pos
+  locate("SHOVEL", pos)
+  print pos[1] "," pos[2]
+}

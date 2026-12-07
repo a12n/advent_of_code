@@ -29,11 +29,11 @@ ENDFILE {
 
     lincomb[y][x][z][1] = 2
     lincomb[y][x][z][2] = -1
-    print "lincomb:", y, "=", 2, x, "+", -1, z > "/dev/stderr"
+    print fmt_lincomb(y, x, z) > "/dev/stderr"
 
     lincomb[z][x][y][1] = 2
     lincomb[z][x][y][2] = -1
-    print "lincomb:", z, "=", 2, x, "+", -1, y > "/dev/stderr"
+    print fmt_lincomb(z, x, y) > "/dev/stderr"
   }
 
   # If X = Y + offset, then Y = X - offset

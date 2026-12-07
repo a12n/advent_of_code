@@ -5,5 +5,5 @@
 ENDFILE {
   delete pos
   locate("SHOVEL", pos)
-  print pos[1] "," pos[2]
+  print fmt_pos(pos)
 }

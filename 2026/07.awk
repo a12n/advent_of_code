@@ -10,7 +10,7 @@ BEGINFILE {
 }
 
 function fmt_pos(p) {
-  return "(" p[1] "," p[2] ")"
+  return p[1] "," p[2]
 }
 
 function fmt_at(x) {

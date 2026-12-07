@@ -26,7 +26,7 @@ function fmt_between(x) {
 }
 
 function fmt_lincomb(x, y, z) {
-  return "lincomb " x " = " lincomb[x][y][z][1] " " y " + " lincomb[x][y][z][2] " " z
+  return "lincomb " x " = " 2 " " y " + " (-1) " " z
 }
 
 # A
@@ -101,9 +101,8 @@ function locate(x, p,		path, y, q, z) {
         print "locate" path ":", fmt_lincomb(x, y, z) > "/dev/stderr"
         if (locate(y, p, path) &&
             locate(z, q, path)) {
-          scal(lincomb[x][y][z][1], p)
-          scal(lincomb[x][y][z][2], q)
-          axpy(1, q, p)
+          scal(2, p)
+          axpy(-1, q, p)
           copy(p, at[x])
           return 1
         }

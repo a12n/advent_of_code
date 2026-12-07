@@ -27,12 +27,10 @@ ENDFILE {
     y = between[x][1]               # A
     z = between[x][2]               # B
 
-    lincomb[y][x][z][1] = 2
-    lincomb[y][x][z][2] = -1
+    lincomb[y][x][z] = ""
     print fmt_lincomb(y, x, z) > "/dev/stderr"
 
-    lincomb[z][x][y][1] = 2
-    lincomb[z][x][y][2] = -1
+    lincomb[z][x][y] = ""
     print fmt_lincomb(z, x, y) > "/dev/stderr"
   }
 

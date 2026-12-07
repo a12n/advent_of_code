@@ -5,6 +5,7 @@ BEGINFILE {
   delete at
   delete between
   delete from
+  delete lincomb
   print "---", "Input Rules", "---" > "/dev/stderr"
 }
 
@@ -22,6 +23,10 @@ function fmt_from(x, y) {
 
 function fmt_between(x) {
   return "between " x " = 1/2 " between[x][1] " + 1/2 " between[x][2]
+}
+
+function fmt_lincomb(x, y, z) {
+  return "lincomb " x " = " lincomb[x][y][z][1] " " y " + " lincomb[x][y][z][2] " " z
 }
 
 # A
@@ -87,6 +92,22 @@ function locate(x, p,		path, y, q, z) {
       scal(1/2, p)
       copy(p, at[x])
       return 1
+    }
+  }
+
+  if (x in lincomb) {
+    for (y in lincomb[x]) {
+      for (z in lincomb[x][y]) {
+        print "locate" path ":", fmt_lincomb(x, y, z) > "/dev/stderr"
+        if (locate(y, p, path) &&
+            locate(z, q, path)) {
+          scal(lincomb[x][y][z][1], p)
+          scal(lincomb[x][y][z][2], q)
+          axpy(1, q, p)
+          copy(p, at[x])
+          return 1
+        }
+      }
     }
   }
 

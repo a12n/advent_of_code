@@ -3,6 +3,7 @@ BEGINFILE {
   delete at
   delete between
   delete from
+  print "---", "Input Rules", "---" > "/dev/stderr"
 }
 
 # A
@@ -12,6 +13,7 @@ BEGINFILE {
 /at/ {
   at[$1][1] = $3
   at[$1][2] = $4
+  print "at:", $1, "=", $3 "," $4 > "/dev/stderr"
 }
 
 # B
@@ -22,6 +24,7 @@ BEGINFILE {
 /from/ {
   from[$1][$5][1] = $2
   from[$1][$5][2] = $3
+  print "from:", $1, $5, "=", $2 "," $3 > "/dev/stderr"
 }
 
 # SHOVEL
@@ -31,6 +34,7 @@ BEGINFILE {
 /between/ {
   between[$1][1] = $3
   between[$1][2] = $4
+  print "between:", $1, "=", $3, $4 > "/dev/stderr"
 }
 
 @include "blas"

@@ -1,0 +1,52 @@
+#!/usr/bin/gawk -E
+
+@include "07"
+
+ENDFILE {
+  print "---", "Derived Rules", "---" > "/dev/stderr"
+
+  # If X between A and B, and Y between A and B, then X == Y
+  for (x in between) {
+    for (y in between) {
+      if (x != y &&
+          (between[x][1] == between[y][1] && between[x][2] == between[y][2]) ||
+          (between[x][1] == between[y][2] && between[x][2] == between[y][1])) {
+        from[x][y][1] = 0
+        from[x][y][2] = 0
+        print fmt_from(x, y) > "/dev/stderr"
+      }
+    }
+  }
+
+  # If X between Y and Z, then:
+  # X = (Y + Z) / 2
+  # 2 X = Y + Z
+  # 2 X - Z = Y
+  # 2 X - Y = Z
+  for (x in between) {
+    y = between[x][1]               # A
+    z = between[x][2]               # B
+
+    lincomb[y][x][z][1] = 2
+    lincomb[y][x][z][2] = -1
+    print "lincomb:", y, "=", 2, x, "+", -1, z > "/dev/stderr"
+
+    lincomb[z][x][y][1] = 2
+    lincomb[z][x][y][2] = -1
+    print "lincomb:", z, "=", 2, x, "+", -1, y > "/dev/stderr"
+  }
+
+  # If X = Y + offset, then Y = X - offset
+  for (x in from) {
+    for (y in from[x]) {
+      axpy(-1, from[x][y], from[y][x])
+      print fmt_from(y, x) > "/dev/stderr"
+    }
+  }
+}
+
+ENDFILE {
+  delete pos
+  locate("X", pos)
+  print pos[1] "," pos[2]
+}

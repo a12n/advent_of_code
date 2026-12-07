@@ -1,3 +1,5 @@
+@include "blas"
+
 BEGINFILE {
   FPAT = "([+-]?[0-9]+)|([A-Z]+)|(at|from|between)"
   delete at
@@ -37,7 +39,6 @@ BEGINFILE {
   print "between:", $1, "=", $3, $4 > "/dev/stderr"
 }
 
-@include "blas"
 
 function locate(x, p,		y, q, z, r) {
   if (x in at) {

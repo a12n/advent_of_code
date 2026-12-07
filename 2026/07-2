@@ -24,14 +24,15 @@ ENDFILE {
   # 2 X - Z = Y
   # 2 X - Y = Z
   for (x in between) {
-    y = between[x][1]               # A
-    z = between[x][2]               # B
+    for (y in between[x]) {
+      for (z in between[x][y]) {
+        lincomb[y][x][z] = ""
+        print fmt_lincomb(y, x, z) > "/dev/stderr"
 
-    lincomb[y][x][z] = ""
-    print fmt_lincomb(y, x, z) > "/dev/stderr"
-
-    lincomb[z][x][y] = ""
-    print fmt_lincomb(z, x, y) > "/dev/stderr"
+        lincomb[z][x][y] = ""
+        print fmt_lincomb(z, x, y) > "/dev/stderr"
+      }
+    }
   }
 
   # If X = Y + offset, then Y = X - offset

@@ -22,7 +22,7 @@ function fmt_from(x, y) {
 }
 
 function fmt_between(x, y, z) {
-  return "between " x " = 1/2 " x " + 1/2 " y
+  return "between " x " = 1/2 " y " + 1/2 " z
 }
 
 function fmt_lincomb(x, y, z) {

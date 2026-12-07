@@ -4,6 +4,7 @@
 
 ENDFILE {
   delete pos
-  locate("SHOVEL", pos)
-  print fmt_pos(pos)
+  if (locate("SHOVEL", pos)) {
+    print fmt_pos(pos)
+  }
 }

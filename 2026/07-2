@@ -46,6 +46,7 @@ ENDFILE {
 
 ENDFILE {
   delete pos
-  locate("X", pos)
-  print fmt_pos(pos)
+  if (locate("X", pos)) {
+    print fmt_pos(pos)
+  }
 }

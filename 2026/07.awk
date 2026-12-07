@@ -55,17 +55,23 @@ function fmt_between(x) {
   print fmt_between($1) > "/dev/stderr"
 }
 
-function locate(x, p,		y, q, z) {
+function locate(x, p,		path, y, q, z) {
+  if (path ~ ("<" x ">")) {
+    print "locate" path ":", "loop", x > "/dev/stderr"
+    return 0
+  } else {
+    path = path "<" x ">"
+  }
   if (x in at) {
-    print "locate:", fmt_at(x) > "/dev/stderr"
+    print "locate" path ":", fmt_at(x) > "/dev/stderr"
     copy(at[x], p)
     return 1
   }
 
   if (x in from) {
     for (y in from[x]) {
-      print "locate:", fmt_from(x, y) > "/dev/stderr"
-      if (locate(y, p)) {
+      print "locate" path ":", fmt_from(x, y) > "/dev/stderr"
+      if (locate(y, p, path)) {
         axpy(1, from[x][y], p)
         copy(p, at[x])
         return 1
@@ -74,9 +80,9 @@ function locate(x, p,		y, q, z) {
   }
 
   if (x in between) {
-    print "locate:", fmt_between(x) > "/dev/stderr"
-    if (locate(between[x][1], p) &&
-        locate(between[x][2], q)) {
+    print "locate" path ":", fmt_between(x) > "/dev/stderr"
+    if (locate(between[x][1], p, path) &&
+        locate(between[x][2], q, path)) {
       axpy(1, q, p)
       scal(1/2, p)
       copy(p, at[x])
@@ -84,6 +90,6 @@ function locate(x, p,		y, q, z) {
     }
   }
 
-  print "locate:", "none" > "/dev/stderr"
+  print "locate" path, x ":", "none" > "/dev/stderr"
   return 0
 }

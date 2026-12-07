@@ -8,6 +8,22 @@ BEGINFILE {
   print "---", "Input Rules", "---" > "/dev/stderr"
 }
 
+function fmt_pos(p) {
+  return "(" p[1] "," p[2] ")"
+}
+
+function fmt_at(x) {
+  return "at " x " = " fmt_pos(at[x])
+}
+
+function fmt_from(x, y) {
+  return "from " x " = " y " + " fmt_pos(from[x][y])
+}
+
+function fmt_between(x) {
+  return "between " x " = 1/2 " between[x][1] " + 1/2 " between[x][2]
+}
+
 # A
 # at
 # 10606
@@ -15,7 +31,7 @@ BEGINFILE {
 /at/ {
   at[$1][1] = $3
   at[$1][2] = $4
-  print "at:", $1, "=", $3 "," $4 > "/dev/stderr"
+  print fmt_at($1) > "/dev/stderr"
 }
 
 # B
@@ -26,7 +42,7 @@ BEGINFILE {
 /from/ {
   from[$1][$5][1] = $2
   from[$1][$5][2] = $3
-  print "from:", $1, $5, "=", $2 "," $3 > "/dev/stderr"
+  print fmt_from($1, $5) > "/dev/stderr"
 }
 
 # SHOVEL
@@ -36,18 +52,20 @@ BEGINFILE {
 /between/ {
   between[$1][1] = $3
   between[$1][2] = $4
-  print "between:", $1, "=", $3, $4 > "/dev/stderr"
+  print fmt_between($1) > "/dev/stderr"
 }
 
 
 function locate(x, p,		y, q, z, r) {
   if (x in at) {
+    print "locate:", fmt_at(x) > "/dev/stderr"
     copy(at[x], p)
     return 1
   }
 
   if (x in from) {
     for (y in from[x]) {
+      print "locate:", fmt_from(x, y) > "/dev/stderr"
       if (locate(y, p)) {
         axpy(1, from[x][y], p)
         copy(p, at[x])
@@ -57,6 +75,7 @@ function locate(x, p,		y, q, z, r) {
   }
 
   if (x in between) {
+    print "locate:", fmt_between(x) > "/dev/stderr"
     if (locate(between[x][1], p) &&
         locate(between[x][2], q)) {
       axpy(1, q, p)
@@ -66,5 +85,6 @@ function locate(x, p,		y, q, z, r) {
     }
   }
 
+  print "locate:", "none" > "/dev/stderr"
   return 0
 }

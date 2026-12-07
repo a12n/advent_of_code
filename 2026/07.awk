@@ -79,6 +79,7 @@ function locate(x, p,		path, y, q, z) {
       if (locate(y, p, path)) {
         axpy(1, from[x][y], p)
         copy(p, at[x])
+        print "locate" path ":", fmt_pos(p) > "/dev/stderr"
         return 1
       }
     }
@@ -94,6 +95,7 @@ function locate(x, p,		path, y, q, z) {
           axpy(1, q, p)
           scal(1/2, p)
           copy(p, at[x])
+          print "locate" path ":", fmt_pos(p) > "/dev/stderr"
           return 1
         }
       }
@@ -109,6 +111,7 @@ function locate(x, p,		path, y, q, z) {
           scal(2, p)
           axpy(-1, q, p)
           copy(p, at[x])
+          print "locate" path ":", fmt_pos(p) > "/dev/stderr"
           return 1
         }
       }

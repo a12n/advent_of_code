@@ -1,0 +1,31 @@
+#!/usr/bin/gawk -E
+
+@include "08"
+
+function quadratic(p, q, x,		d) {
+  if ((d = p * p / 4 - q) < 0) {
+    return 0
+  }
+  d = sqrt(d)
+  x[1] = -p / 2 - d
+  x[2] = -p / 2 + d
+  return 1
+}
+
+# chars: x xx xxx xxxx xxxxx
+# index: 0 12 345 6789 ABCDE
+#  step: 0 1  2   3    4
+function index2step(i,		x) {
+  # i = (n^2 + n) / 2 + k
+  if (quadratic(1, -2 * i, x)) {
+    return x[2]
+  }
+}
+
+END {
+  start += 100000000000000
+
+  for (i = 0; i <= 15; i++) {
+    printf "index2step(%d) = %d\n", i, index2step(i)
+  }
+}

@@ -16,10 +16,11 @@ function quadratic(p, q, x,		d) {
 # index: 0 12 345 6789 ABCDE
 # step0: 0 1  2   3    4
 #  step: 1 2  3   4    5
+# Provided index and returned step are 0-based.
 function index2step(i,		x) {
   # i = (n^2 + n) / 2 + k
   if (quadratic(1, -2 * i, x)) {
-    return x[2]
+    return x[2] + 1
   }
 }
 

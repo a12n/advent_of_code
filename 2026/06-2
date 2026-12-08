@@ -38,6 +38,18 @@ function orientation_coords(p, q, r,		coords) {
 }
 
 ENDFILE {
+  l = light_id()
+  print "light_id", l > "/dev/stderr"
+
+  #                  P  Q  R
+  orientation_coords(o, u, v)
+  print "expected", "points", o[1] "," o[2], u[1] "," u[2], v[1] "," v[2] > "/dev/stderr"
+  # U = Q - P
+  # V = R - P
+  axpy(-1, o, u)
+  axpy(-1, o, v)
+  print "expected", "basis", u[1] "," u[2], v[1] "," v[2] > "/dev/stderr"
+
   delete grid
   reconstruct_grid(edges, grid)
 }

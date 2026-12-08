@@ -92,24 +92,13 @@ function reconstruct_row(edges, grid, row, u, v, w,		r) {
     exit 1
   }
 
-  if (length(edges[u]) == 2) {
-    # There are more layers
-    # Identifiy node down
-    for (v in edges[u]) {
-      print "reconstruct_layers:", "considering v", v, "for w", w
-      if (v != w) {
-        print "reconstruct_layers:", "found v", v
-        break
-      }
-    }
-    # Identifiy node down and right
-    r = diagonal_node(edges, u, v, w)
-    print "reconstruct_layers:", "r", r
+  if (!v) {
+    v = other_node(edges, u, w)
   }
 
+  r = diagonal_node(edges, u, v, w)
   reconstruct_col(edges, grid, row, 0, u, v, w)
   if (v && r) {
-    # More layers present, continue
     reconstruct_row(edges, grid, row + 1, v, "", r)
   }
 }

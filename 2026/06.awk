@@ -110,7 +110,12 @@ function reconstruct_row(edges, grid, row, u, v, w,		r) {
 # 3--8--7
 function reconstruct_col(edges, grid, row, col, u, v, w,		r) {
   print "reconstruct_col:", int(row), int(col), "uvw", u, v, w
+
   grid[row][col] = u
+
+  if (!v) {
+    # Last row
+  }
 
   if (!w) {
     w = other_node(edges, u, v)

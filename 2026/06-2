@@ -55,8 +55,8 @@ ENDFILE {
   for (row in grid) {
     for (col in grid[row]) {
       if (grid[row][col] == 1) {
-        o[1] = row
-        o[2] = col
+        p[1] = row
+        p[2] = col
       } else if (grid[row][col] == 2) {
         s[1] = row
         s[2] = col
@@ -64,16 +64,16 @@ ENDFILE {
         t[1] = row
         t[2] = col
       } else if (grid[row][col] == l) {
-        p[1] = row
-        p[2] = col
+        q[1] = row
+        q[2] = col
       }
     }
   }
 
   # Make basis from grid points 1, 2 and 3
-  print "actual", "points", o[1] "," o[2], s[1] "," s[2], t[1] "," t[2] > "/dev/stderr"
-  axpy(-1, o, s)
-  axpy(-1, o, t)
+  print "actual", "points", p[1] "," p[2], s[1] "," s[2], t[1] "," t[2] > "/dev/stderr"
+  axpy(-1, p, s)
+  axpy(-1, p, t)
   print "actual", "basis", s[1] "," s[2], t[1] "," t[2] > "/dev/stderr"
-  print "actual", "light", p[1] "," p[2] > "/dev/stderr"
+  print "actual", "light", q[1] "," q[2] > "/dev/stderr"
 }

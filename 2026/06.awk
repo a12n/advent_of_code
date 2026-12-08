@@ -19,7 +19,7 @@ function remove_node(edges, u,		v) {
 
 {
   for (i = 2; i <= NF; i++) {
-    add_edge($1, $i)
+    add_edge(edges, $1, $i)
   }
 }
 

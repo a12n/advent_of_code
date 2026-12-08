@@ -33,6 +33,14 @@ function remove_node(edges, u,		v) {
 # |  |  |  |  |
 # k--l--m--n--o
 
+function corner_node(edges,		u) {
+  for (u in edges) {
+    if (length(edges[u]) == 2) {
+      return u
+    }
+  }
+}
+
 # 4--9
 # |
 # 1

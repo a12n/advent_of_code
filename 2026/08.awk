@@ -13,7 +13,7 @@ function quadratic(p, q, x,		d) {
 # index: 0 12 345 6789 01234 567890 1234567 89012345 678901234 5678901234 56789012345
 # step0: 0 1  2   3    4     5      6       7        8         9          10
 #  step: 1 2  3   4    5     6      7       8        9         10         11
-# Provided index and returned step are 0-based.
+# Provided index is 0-based.
 function index2step(i,		x) {
   # i = (n^2 + n) / 2 + k
   if (quadratic(1, -2 * i, x)) {

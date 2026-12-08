@@ -18,5 +18,5 @@ function password_small(seed, i, n,		step, str) {
 }
 
 END {
-  print password_small(seed, start, len)
+  print password(seed, start, len)
 }

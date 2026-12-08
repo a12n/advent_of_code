@@ -3,8 +3,5 @@
 @include "08"
 
 END {
-  for (i = 0; i <= 15; i++) {
-    printf "index2step(%d) = %d\n", i, index2step(i)
-  }
   print password(seed, start + 100000000000000, len)
 }

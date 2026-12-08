@@ -2,21 +2,6 @@
 
 @include "08"
 
-function revstr(str) {
-  if (!str) {
-    return
-  }
-  return revstr(substr(str, 2)) substr(str, 1, 1)
-}
-
-function password_small(seed, i, n,		step, str) {
-  str = seed
-  for (step = 1; length(str) < (i + n); step++) {
-    str = str revstr(substr(str, step, step))
-  }
-  return substr(str, i, n)
-}
-
 END {
   print password(seed, start, len)
 }

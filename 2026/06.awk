@@ -123,7 +123,7 @@ function reconstruct_col(edges, grid, row, col, u, v, w,		r) {
   remove_node(edges, u)
 
   if (!w) {
-    print "reconstruct_border_right:", "can't find w other than the provided v", v
+    print "reconstruct_col:", "can't find w", "uv", u, v
     return
   }
 

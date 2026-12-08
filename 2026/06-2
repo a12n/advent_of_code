@@ -41,15 +41,15 @@ ENDFILE {
   l = light_id()
   print "light_id", l > "/dev/stderr"
 
-  #                  P  Q  R
   orientation_coords(o, u, v)
   print "expected", "points", o[1] "," o[2], u[1] "," u[2], v[1] "," v[2] > "/dev/stderr"
-  # U = Q - P
-  # V = R - P
+  # Make a set of vectors from the differences of (2 - 1) and (3 - 1)
+  # points.
   axpy(-1, o, u)
   axpy(-1, o, v)
   print "expected", "basis", u[1] "," u[2], v[1] "," v[2] > "/dev/stderr"
 
+  # Reconstruct the grid and locate points 1, 2, 3 and L
   delete grid
   reconstruct(edges, grid)
   for (row in grid) {
@@ -70,6 +70,7 @@ ENDFILE {
     }
   }
 
+  # Make basis from grid points 1, 2 and 3
   print "actual", "points", o[1] "," o[2], s[1] "," s[2], t[1] "," t[2] > "/dev/stderr"
   axpy(-1, o, s)
   axpy(-1, o, t)

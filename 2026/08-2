@@ -72,8 +72,10 @@ function password_char(seed, i,		s, k) {
 }
 
 function password(seed, i, n,	s) {
+  print "password", seed, i, n > "/dev/stderr"
   while (n-- != 0) {
     s = s password_char(seed, i++)
+    print "password", s, length(s) > "/dev/stderr"
   }
   return s
 }

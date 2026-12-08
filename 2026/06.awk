@@ -113,17 +113,11 @@ function reconstruct_col(edges, grid, row, col, u, v, w,		r) {
   grid[row][col] = u
 
   if (!w) {
-    for (w in edges[u]) {
-      print "reconstruct_border_right:", "considering w", w, "for v", v
-      if (w != v) {
-        print "reconstruct_border_right:", "found w", w
-        break
-      }
-    }
+    w = other_node(edges, u, v)
   }
   remove_node(edges, u)
 
-  if (!w || (v && w == v)) {
+  if (!w) {
     print "reconstruct_border_right:", "can't find w other than the provided v", v
     return
   }

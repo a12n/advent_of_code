@@ -5,15 +5,25 @@
 ENDFILE {
   print "---", "Derived Rules", "---" > "/dev/stderr"
 
-  # If X between A and B, and Y between A and B, then X == Y
   for (x in between) {
-    for (y in between) {
-      if (x != y &&
-          (between[x][1] == between[y][1] && between[x][2] == between[y][2]) ||
-          (between[x][1] == between[y][2] && between[x][2] == between[y][1])) {
-        from[x][y][1] = 0
-        from[x][y][2] = 0
-        print fmt_from(x, y) > "/dev/stderr"
+    for (a in between[x]) {
+      for (b in between[x][a]) {
+
+        for (y in between) {
+          for (c in between[y]) {
+            for (d in between[y][c]) {
+              # If X between A and B, and Y between A and B, then X == Y
+              if (y != x &&
+                  ((a == c && b == d) ||
+                   (a == d && b == c))) {
+                scal(0, from[x][y])
+                print fmt_from(x, y) > "/dev/stderr"
+              }
+
+            }
+          }
+        }
+
       }
     }
   }

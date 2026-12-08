@@ -78,6 +78,13 @@ function diagonal_node(edges, u, v, w,		r) {
   }
 }
 
+function reconstruct(edges, grid,		u, v, w) {
+  u = corner_node(edges)
+  v = other_node(edges, u)
+  w = other_node(edges, u, v)
+  reconstruct_row(edges, grid, 0, u, v, w)
+}
+
 function reconstruct_row(edges, grid, row, u, v, w,		r) {
   print "reconstruct_row:", int(row), "uvw", u, v, w
 

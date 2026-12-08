@@ -2,7 +2,7 @@
 
 @include "07"
 
-function derive_rcp_from() {
+function derive_rcp_from(		x, a) {
   # If X = A + α, then A = X - α
   for (x in from) {
     for (a in from[x]) {
@@ -12,7 +12,7 @@ function derive_rcp_from() {
   }
 }
 
-function derive_lincomb() {
+function derive_lincomb(		x, a, b) {
   # If X between A and B, then:
   # X = (A + B) / 2
   # 2 X = A + B

@@ -33,17 +33,20 @@ function remove_node(edges, u,		v) {
 # |  |  |  |  |
 # k--l--m--n--o
 
-# u=4 v=9 w=1
-function diagonal(edges, u, v, w,		r) {
-  print "diagonal uvw", u, v, w
-
+# 4--9--2
+# |  |
+# 1--6
+# |
+# 3
+#
+# diagonal_node(edges, 4, 1, 9) == 6
+function diagonal_node(edges, u, v, w,		r) {
   if (!(v in edges && w in edges)) {
-    return r
+    return
   }
 
   for (r in edges[v]) { # r={3 4 6}
     if (r != u && r in edges[w]) { # r={3 _ 6} in edges[w]={2 4 6}
-      print "diagonal r", r
       return r # 6
     }
   }
@@ -83,7 +86,7 @@ function reconstruct_grid(edges, grid, row, col, u, v, w,		r) {
       }
     }
     # Identifiy node down and right
-    r = diagonal(edges, u, v, w)
+    r = diagonal_node(edges, u, v, w)
     print "reconstruct_layers:", "r", r
   }
 
@@ -119,7 +122,7 @@ function reconstruct_border_right(edges, grid, row, col, u, v, w,		r) {
     return
   }
 
-  r = diagonal(edges, u, v, w)
+  r = diagonal_node(edges, u, v, w)
   print "reconstruct_border_right:", "uvwr", u, v, w, r
   reconstruct_border_right(edges, grid, row, col + 1, w, r, "")
 }

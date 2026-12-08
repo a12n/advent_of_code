@@ -27,7 +27,7 @@ ENDFILE {
     if (!w) exit 1
 
     remove_node(edges, u)
-    u = diagonal(edges, u, v, w)
+    u = diagonal_node(edges, u, v, w)
     remove_node(edges, v)
     remove_node(edges, w)
   }

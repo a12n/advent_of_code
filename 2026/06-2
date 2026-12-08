@@ -37,6 +37,44 @@ function orientation_coords(p, q, r,		coords) {
   }
 }
 
+# Adjust orientation of ST basis and points P, Q to match orientation
+# of the specified basis UV.
+function match_orientation(u, v, s, t, p, q,		rot, flip) {
+  for (flip = 0; flip <= 1; flip++) {
+    if (flip) {
+      s[1] *= -1
+      t[1] *= -1
+      p[1] *= -1
+      q[1] *= -1
+    }
+
+    for (rot = 0; rot < 4; rot++) {
+      if (u[1] == s[1] && u[2] == s[2] &&
+          v[1] == t[1] && v[2] == t[2]) {
+        print "match_orientation", "flip", flip, "rot", rot > "/dev/stderr"
+        return
+      }
+
+      rot_ccw(s, s)
+      rot_ccw(t, t)
+      rot_ccw(p, p)
+      rot_ccw(q, q)
+    }
+
+    # Revert the rotation
+    rot_ccw(s, s)
+    rot_ccw(t, t)
+    rot_ccw(p, p)
+    rot_ccw(q, q)
+  }
+
+  # Revert the flip
+  s[1] *= -1
+  t[1] *= -1
+  p[1] *= -1
+  q[1] *= -1
+}
+
 ENDFILE {
   l = light_id()
   print "light_id", l > "/dev/stderr"
@@ -76,4 +114,10 @@ ENDFILE {
   axpy(-1, p, t)
   print "actual", "basis", s[1] "," s[2], t[1] "," t[2] > "/dev/stderr"
   print "actual", "light", q[1] "," q[2] > "/dev/stderr"
+
+  # Adjust orientation of the grid
+  match_orientation(u, v, s, t, p, q)
+  print "rotated", "point", p[1] "," p[2] > "/dev/stderr"
+  print "rotated", "basis", s[1] "," s[2], t[1] "," t[2] > "/dev/stderr"
+  print "rotated", "light", q[1] "," q[2] > "/dev/stderr"
 }

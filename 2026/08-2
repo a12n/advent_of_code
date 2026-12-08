@@ -35,6 +35,15 @@ function step0(s) {
   return int(((s - 1)**2 + (s - 1)) / 2)
 }
 
+# revi(5, 0) = 4
+# revi(5, 1) = 3
+# revi(5, 2) = 2
+# revi(5, 3) = 1
+# revi(5, 4) = 0
+function revi(n, i) {
+  return (n - 1) - i
+}
+
 function password_char(seed, i) {
   # TODO
 }

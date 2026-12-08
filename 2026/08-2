@@ -24,6 +24,17 @@ function index2step(i,		x) {
   }
 }
 
+# First 0-based index at the beginning of step S substring.
+#
+# step0(5) = 10
+# step0(4) = 6
+# step0(3) = 3
+# step0(2) = 1
+# step0(1) = 0
+function step0(s) {
+  return int(((s - 1)**2 + (s - 1)) / 2)
+}
+
 function password_char(seed, i) {
   # TODO
 }

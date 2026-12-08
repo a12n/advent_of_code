@@ -23,20 +23,21 @@ function remove_node(edges, u,		v) {
   }
 }
 
-# 4--9--2--0--g
-# |  |  |  |  |
-# 1--6--5--a--h
-# |  |  |  |  |
-# 3--8--7--b--i
-# |  |  |  |  |
-# c--d--e--f--j
-# |  |  |  |  |
-# k--l--m--n--o
-
-function corner_node(edges,		u) {
-  for (u in edges) {
-    if (length(edges[u]) == 2) {
-      return u
+# 4--9--2
+# |  |  |
+# 1--6--5
+# |  |  |
+# 3--8--7
+#
+# corner_node(edges) == {2 3 4 7}
+# corner_node(edges, 2) == {3 4 7}
+# corner_node(edges, 2, 3) == {4 7}
+# corner_node(edges, 2, 3, 4) == 7
+function corner_node(edges,		u, v, w, r) {
+  for (r in edges) {
+    if (length(edges[r]) == 2 &&
+        r != u && r != v && r != w) {
+      return r
     }
   }
 }

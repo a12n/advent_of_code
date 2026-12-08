@@ -33,6 +33,23 @@ function remove_node(edges, u,		v) {
 # |  |  |  |  |
 # k--l--m--n--o
 
+# 4--9
+# |
+# 1
+#
+# other_node(edges, 4, 1) == 9
+function other_node(edge, u, v,		w) {
+  if (!(u in edges)) {
+    return
+  }
+
+  for (w in edges[u]) {
+    if (w != v) {
+      return w
+    }
+  }
+}
+
 # 4--9--2
 # |  |
 # 1--6

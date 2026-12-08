@@ -86,7 +86,7 @@ function reconstruct(edges, grid,		u, v, w) {
 }
 
 function reconstruct_row(edges, grid, row, u, v, w,		r) {
-  print "reconstruct_row:", int(row), "uvw", u, v, w
+  print "reconstruct_row:", int(row), "uvw", u, v, w > "/dev/stderr"
 
   if (!w) {
     exit 1
@@ -97,7 +97,7 @@ function reconstruct_row(edges, grid, row, u, v, w,		r) {
   }
 
   r = diagonal_node(edges, u, v, w)
-  print "reconstruct_row:", "uvwr", u, v, w, r
+  print "reconstruct_row:", "uvwr", u, v, w, r > "/dev/stderr"
   reconstruct_col(edges, grid, row, 0, u, v, w)
   if (v && r) {
     reconstruct_row(edges, grid, row + 1, v, "", r)
@@ -110,7 +110,7 @@ function reconstruct_row(edges, grid, row, u, v, w,		r) {
 # |  |  |
 # 3--8--7
 function reconstruct_col(edges, grid, row, col, u, v, w,		r) {
-  print "reconstruct_col:", int(row), int(col), "uvw", u, v, w
+  print "reconstruct_col:", int(row), int(col), "uvw", u, v, w > "/dev/stderr"
 
   grid[row][col] = u
 
@@ -124,11 +124,11 @@ function reconstruct_col(edges, grid, row, col, u, v, w,		r) {
   remove_node(edges, u)
 
   if (!w) {
-    print "reconstruct_col:", "can't find w", "uv", u, v
+    print "reconstruct_col:", "can't find w", "uv", u, v > "/dev/stderr"
     return
   }
 
   r = diagonal_node(edges, u, v, w)
-  print "reconstruct_col:", "uvwr", u, v, w, r
+  print "reconstruct_col:", "uvwr", u, v, w, r > "/dev/stderr"
   reconstruct_col(edges, grid, row, col + 1, w, r, "")
 }

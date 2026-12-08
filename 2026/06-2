@@ -2,6 +2,40 @@
 
 @include "06"
 
+function light_id() {
+  if ("LIGHT_ID" in ENVIRON) {
+    return ENVIRON["LIGHT_ID"]
+  } else {
+    return 2026
+  }
+}
+
+function orientation_coords(p, q, r,		coords) {
+  if ("ORIENTATION_COORDS" in ENVIRON) {
+    if (patsplit(ENVIRON["ORIENTATION_COORDS"], coords, "([0-9]+)") != 6) {
+      exit 1
+    }
+
+    p[1] = coords[1]
+    p[2] = coords[2]
+
+    q[1] = coords[3]
+    q[2] = coords[4]
+
+    r[1] = coords[5]
+    r[2] = coords[6]
+  } else {
+    p[1] = 47
+    p[2] = 30
+
+    q[1] = 29
+    q[2] = 59
+
+    r[1] = 56
+    r[2] = 35
+  }
+}
+
 ENDFILE {
   delete grid
   reconstruct_grid(edges, grid)

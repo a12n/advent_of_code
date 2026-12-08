@@ -23,6 +23,17 @@ function index2step(i,		x) {
   }
 }
 
+function password_char(seed, i) {
+  # TODO
+}
+
+function password(seed, i, n,	s) {
+  while (n-- != 0) {
+    s = s password_char(seed, i++)
+  }
+  return s
+}
+
 # L = length of the seed
 # Step N appends N characters (reversed) to the string
 # Step N writes N characters (reversed) ending at offset L + (N^2 + N) / 2
@@ -43,9 +54,8 @@ function index2step(i,		x) {
 # N = 4, reads 4 chars at 4, writes ending at 5 + (4^2 + 4) / 2 = 15 (writes at 7->12 6->13 5->14 4->15)
 # N = 5, reads 5 chars at 5, writes ending at 5 + (5^2 + 5) / 2 = 20 (writes at 9->16 8->17 7->18 6->19 5->20)
 END {
-  start += 100000000000000
-
   for (i = 0; i <= 15; i++) {
     printf "index2step(%d) = %d\n", i, index2step(i)
   }
+  print password(seed, start + 100000000000000, len)
 }

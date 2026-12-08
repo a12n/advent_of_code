@@ -1,0 +1,18 @@
+#!/usr/bin/gawk -E
+
+@include "08"
+
+function rev(str) {
+  if (!str) {
+    return
+  }
+  return rev(substr(str, 2)) substr(str, 1, 1)
+}
+
+END {
+  str = seed
+  for (step = 1; length(str) < (start + len); step++) {
+    str = str rev(substr(str, step, step))
+  }
+  print substr(str, start, len)
+}

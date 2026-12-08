@@ -2,6 +2,16 @@
 
 @include "07"
 
+function derive_rcp_from() {
+  # If X = A + α, then A = X - α
+  for (x in from) {
+    for (a in from[x]) {
+      axpy(-1, from[x][a], from[a][x])
+      print fmt_from(a, x) > "/dev/stderr"
+    }
+  }
+}
+
 ENDFILE {
   print "---", "Derived Rules", "---" > "/dev/stderr"
 
@@ -45,13 +55,7 @@ ENDFILE {
     }
   }
 
-  # If X = Y + offset, then Y = X - offset
-  for (x in from) {
-    for (y in from[x]) {
-      axpy(-1, from[x][y], from[y][x])
-      print fmt_from(y, x) > "/dev/stderr"
-    }
-  }
+  derive_rcp_from()
 }
 
 ENDFILE {

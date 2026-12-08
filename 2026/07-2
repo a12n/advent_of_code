@@ -12,6 +12,25 @@ function derive_rcp_from() {
   }
 }
 
+function derive_lincomb() {
+  # If X between A and B, then:
+  # X = (A + B) / 2
+  # 2 X = A + B
+  # 2 X - B = A
+  # 2 X - A = B
+  for (x in between) {
+    for (a in between[x]) {
+      for (b in between[x][a]) {
+        lincomb[a][x][b] = ""
+        print fmt_lincomb(a, x, b) > "/dev/stderr"
+
+        lincomb[b][x][a] = ""
+        print fmt_lincomb(b, x, a) > "/dev/stderr"
+      }
+    }
+  }
+}
+
 ENDFILE {
   print "---", "Derived Rules", "---" > "/dev/stderr"
 
@@ -38,23 +57,7 @@ ENDFILE {
     }
   }
 
-  # If X between Y and Z, then:
-  # X = (Y + Z) / 2
-  # 2 X = Y + Z
-  # 2 X - Z = Y
-  # 2 X - Y = Z
-  for (x in between) {
-    for (y in between[x]) {
-      for (z in between[x][y]) {
-        lincomb[y][x][z] = ""
-        print fmt_lincomb(y, x, z) > "/dev/stderr"
-
-        lincomb[z][x][y] = ""
-        print fmt_lincomb(z, x, y) > "/dev/stderr"
-      }
-    }
-  }
-
+  derive_lincomb()
   derive_rcp_from()
 }
 

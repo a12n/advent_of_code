@@ -1,6 +1,7 @@
 #!/usr/bin/gawk -E
 
 @include "06"
+@include "blas"
 
 function light_id() {
   if ("LIGHT_ID" in ENVIRON) {

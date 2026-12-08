@@ -86,7 +86,7 @@ function password_char(seed, i,		s, k) {
   # step S with reversing?
   k = revi(s, k)
   print "password_char", "step", s, "unrev offset", k > "/dev/stderr"
-  return password_char(seed, s + k + 1)
+  return password_char(seed, s + k)
 }
 
 function password(seed, i, n,	s) {

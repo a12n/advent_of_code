@@ -31,17 +31,17 @@ function derive_lincomb() {
   }
 }
 
-ENDFILE {
-  print "---", "Derived Rules", "---" > "/dev/stderr"
 
+function derive_overlap_between(		x, a, b, y, c, d) {
   for (x in between) {
     for (a in between[x]) {
       for (b in between[x][a]) {
+        # If X between A and B, …
 
         for (y in between) {
           for (c in between[y]) {
             for (d in between[y][c]) {
-              # If X between A and B, and Y between A and B, then X == Y
+              # …and Y between A and B, then X == Y
               if (y != x &&
                   ((a == c && b == d) ||
                    (a == d && b == c))) {
@@ -56,7 +56,11 @@ ENDFILE {
       }
     }
   }
+}
 
+ENDFILE {
+  print "---", "Derived Rules", "---" > "/dev/stderr"
+  derive_overlap_between()
   derive_lincomb()
   derive_rcp_from()
 }

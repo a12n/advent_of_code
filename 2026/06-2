@@ -120,4 +120,11 @@ ENDFILE {
   print "rotated", "point", p[1] "," p[2] > "/dev/stderr"
   print "rotated", "basis", s[1] "," s[2], t[1] "," t[2] > "/dev/stderr"
   print "rotated", "light", q[1] "," q[2] > "/dev/stderr"
+
+  # Find out the translation
+  axpy(-1, p, o)
+  axpy(1, o, q)
+
+  # Rotated and translated light
+  print q[1] "," q[2]
 }

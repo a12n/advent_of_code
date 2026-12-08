@@ -1,0 +1,8 @@
+#!/usr/bin/gawk -E
+
+@include "06"
+
+ENDFILE {
+  delete grid
+  reconstruct_grid(edges, grid)
+}

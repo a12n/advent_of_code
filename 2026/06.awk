@@ -48,3 +48,78 @@ function diagonal(edges, u, v, w,		r) {
     }
   }
 }
+
+function reconstruct_grid(edges, grid, row, col, u, v, w,		r) {
+  print "reconstruct_grid:", row, col, "uvw", u, v, w
+
+  if (!u) {
+    print "preselecting corner"
+    for (u in edges) {
+      if (length(edges[u]) == 2) {
+        break
+      }
+    }
+    if (!u) {
+      print "can't find a corner"
+      exit 1
+    }
+    print "corner", u
+
+    print "preselecting w for u", u
+    for (w in edges[u]) {
+      break
+    }
+    print "w", w
+  }
+
+  if (length(edges[u]) == 2) {
+    # There are more layers
+    # Identifiy node down
+    for (v in edges[u]) {
+      print "reconstruct_layers:", "considering v", v, "for w", w
+      if (v != w) {
+        print "reconstruct_layers:", "found v", v
+        break
+      }
+    }
+    # Identifiy node down and right
+    r = diagonal(edges, u, v, w)
+    print "reconstruct_layers:", "r", r
+  }
+
+  reconstruct_border_right(edges, grid, row, col, u, v, w)
+  if (v && r) {
+    # More layers present, continue
+    reconstruct_grid(edges, grid, row + 1, col, v, "", r)
+  }
+}
+
+# 4--9--2
+# |  |  |
+# 1--6--5
+# |  |  |
+# 3--8--7
+function reconstruct_border_right(edges, grid, row, col, u, v, w,		r) {
+  print "reconstruct_border_right:", row, col, "uvw", u, v, w
+  grid[row][col] = u
+
+  if (!w) {
+    for (w in edges[u]) {
+      print "reconstruct_border_right:", "considering w", w, "for v", v
+      if (w != v) {
+        print "reconstruct_border_right:", "found w", w
+        break
+      }
+    }
+  }
+  remove_node(edges, u)
+
+  if (!w || (v && w == v)) {
+    print "reconstruct_border_right:", "can't find w other than the provided v", v
+    return
+  }
+
+  r = diagonal(edges, u, v, w)
+  print "reconstruct_border_right:", "uvwr", u, v, w, r
+  reconstruct_border_right(edges, grid, row, col + 1, w, r, "")
+}

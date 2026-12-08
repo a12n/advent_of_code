@@ -14,7 +14,8 @@ function quadratic(p, q, x,		d) {
 
 # chars: x xx xxx xxxx xxxxx
 # index: 0 12 345 6789 ABCDE
-#  step: 0 1  2   3    4
+# step0: 0 1  2   3    4
+#  step: 1 2  3   4    5
 function index2step(i,		x) {
   # i = (n^2 + n) / 2 + k
   if (quadratic(1, -2 * i, x)) {
@@ -22,6 +23,18 @@ function index2step(i,		x) {
   }
 }
 
+# L = length of the seed
+# Step N appends N characters (reversed) to the string
+# Step N writes N characters (reversed) ending at offset L + (N^2 + N) / 2
+
+# S = "abcde"
+# L = 5
+#
+# N = 1, writes 1 char ending at L + (N^2 + N) / 2 = 5 + (1^2 + 1) / 2 = 6 (writes at 6)
+# N = 2, writes 2 chars ending at 5 + (2^2 + 2) / 2 = 8 (writes at 7 8)
+# N = 3, writes 3 chars ending at 5 + (3^2 + 3) / 2 = 11 (writes at 9 10 11)
+# N = 4, writes 4 chars ending at 5 + (4^2 + 4) / 2 = 15 (writes at 12 13 14 15)
+# N = 5, writes 5 chars ending at 5 + (5^2 + 5) / 2 = 20 (writes at 16 17 18 19 20)
 END {
   start += 100000000000000
 

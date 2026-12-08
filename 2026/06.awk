@@ -88,24 +88,8 @@ function reconstruct(edges, grid,		u, v, w) {
 function reconstruct_row(edges, grid, row, u, v, w,		r) {
   print "reconstruct_row:", int(row), "uvw", u, v, w
 
-  if (!u) {
-    print "preselecting corner"
-    for (u in edges) {
-      if (length(edges[u]) == 2) {
-        break
-      }
-    }
-    if (!u) {
-      print "can't find a corner"
-      exit 1
-    }
-    print "corner", u
-
-    print "preselecting w for u", u
-    for (w in edges[u]) {
-      break
-    }
-    print "w", w
+  if (!w) {
+    exit 1
   }
 
   if (length(edges[u]) == 2) {

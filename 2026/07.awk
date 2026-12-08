@@ -59,7 +59,7 @@ function fmt_lincomb(x, y, z) {
   print fmt_between($1, $3, $4) > "/dev/stderr"
 }
 
-function locate(x, p,		path, y, q, z) {
+function locate(x, p,		path, a, b, q) {
   if (path ~ ("<" x ">")) {
     print "locate" path ":", "loop", x > "/dev/stderr"
     return 0
@@ -74,10 +74,10 @@ function locate(x, p,		path, y, q, z) {
   }
 
   if (x in from) {
-    for (y in from[x]) {
-      print "locate" path ":", fmt_from(x, y) > "/dev/stderr"
-      if (locate(y, p, path)) {
-        axpy(1, from[x][y], p)
+    for (a in from[x]) {
+      print "locate" path ":", fmt_from(x, a) > "/dev/stderr"
+      if (locate(a, p, path)) {
+        axpy(1, from[x][a], p)
         copy(p, at[x])
         print "locate" path ":", fmt_pos(p) > "/dev/stderr"
         return 1
@@ -87,11 +87,11 @@ function locate(x, p,		path, y, q, z) {
 
   # TODO: Merge with lincomb
   if (x in between) {
-    for (y in between[x]) {
-      for (z in between[x][y]) {
-        print "locate" path ":", fmt_between(x, y, z) > "/dev/stderr"
-        if (locate(y, p, path) &&
-            locate(z, q, path)) {
+    for (a in between[x]) {
+      for (b in between[x][a]) {
+        print "locate" path ":", fmt_between(x, a, b) > "/dev/stderr"
+        if (locate(a, p, path) &&
+            locate(b, q, path)) {
           axpy(1, q, p)
           scal(1/2, p)
           copy(p, at[x])
@@ -103,11 +103,11 @@ function locate(x, p,		path, y, q, z) {
   }
 
   if (x in lincomb) {
-    for (y in lincomb[x]) {
-      for (z in lincomb[x][y]) {
-        print "locate" path ":", fmt_lincomb(x, y, z) > "/dev/stderr"
-        if (locate(y, p, path) &&
-            locate(z, q, path)) {
+    for (a in lincomb[x]) {
+      for (b in lincomb[x][a]) {
+        print "locate" path ":", fmt_lincomb(x, a, b) > "/dev/stderr"
+        if (locate(a, p, path) &&
+            locate(b, q, path)) {
           scal(2, p)
           axpy(-1, q, p)
           copy(p, at[x])

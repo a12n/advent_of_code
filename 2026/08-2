@@ -44,8 +44,31 @@ function revi(n, i) {
   return (n - 1) - i
 }
 
-function password_char(seed, i) {
-  # TODO
+# Index is 1-based.
+function password_char(seed, i,		s, k) {
+  print "password_char", seed, i > "/dev/stderr"
+
+  if (i <= length(seed)) {
+    print "password_char", "part of the seed" > "/dev/stderr"
+    return substr(seed, i, 1)
+  }
+
+  # Translate index into the past seed generated suffix, make it
+  # 0-based.
+  i = i - length(seed) - 1
+  print "password_char", "translated index", i > "/dev/stderr"
+
+  # Step S generated this part of the suffix, the index is at offset K
+  # into this part.
+  s = index2step(i)
+  k = i - step0(s)
+  print "password_char", "step", s, "offset", k > "/dev/stderr"
+
+  # What character was at position of the string which were copied by
+  # step S with reversing?
+  k = revi(s, k)
+  print "password_char", "step", s, "unrev offset", k > "/dev/stderr"
+  return password_char(seed, s + k + 1)
 }
 
 function password(seed, i, n,	s) {

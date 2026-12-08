@@ -35,8 +35,15 @@ function remove_node(edges, u,		v) {
 
 # u=4 v=9 w=1
 function diagonal(edges, u, v, w,		r) {
-  for (r in edges[v]) { # r={2 4 6}
-    if (r != u && r in edges[w]) { # r={2 _ 6} in edges[w]={3 4 6}
+  print "diagonal uvw", u, v, w
+
+  if (!(v in edges && w in edges)) {
+    return r
+  }
+
+  for (r in edges[v]) { # r={3 4 6}
+    if (r != u && r in edges[w]) { # r={3 _ 6} in edges[w]={2 4 6}
+      print "diagonal r", r
       return r # 6
     }
   }

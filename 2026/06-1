@@ -4,27 +4,20 @@
 
 ENDFILE {
   # Start at any corner node
-  for (u in edges) {
-    if (length(edges[u]) == 2) {
-      break
-    }
+  if (!(u = corner_node(edges))) {
+    exit 1
   }
-  if (!u) exit 1
 
   # Since it's "square grid of lights"
   mid = int(sqrt(length(edges)) / 2)
   for (; mid != 0; mid--) {
-    for (v in edges[u]) {
-      break
+    if (!(v = other_node(edges, u))) {
+      exit 1
     }
-    if (!v) exit 1
 
-    for (w in edges[u]) {
-      if (w != v) {
-        break
-      }
+    if (!(w = other_node(edges, u, v))) {
+      exit 1
     }
-    if (!w) exit 1
 
     remove_node(edges, u)
     u = diagonal_node(edges, u, v, w)

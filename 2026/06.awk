@@ -97,6 +97,7 @@ function reconstruct_row(edges, grid, row, u, v, w,		r) {
   }
 
   r = diagonal_node(edges, u, v, w)
+  print "reconstruct_row:", "uvwr", u, v, w, r
   reconstruct_col(edges, grid, row, 0, u, v, w)
   if (v && r) {
     reconstruct_row(edges, grid, row + 1, v, "", r)

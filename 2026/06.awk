@@ -78,8 +78,8 @@ function diagonal_node(edges, u, v, w,		r) {
   }
 }
 
-function reconstruct_row(edges, grid, row, col, u, v, w,		r) {
-  print "reconstruct_row:", int(row), int(col), "uvw", u, v, w
+function reconstruct_row(edges, grid, row, u, v, w,		r) {
+  print "reconstruct_row:", int(row), "uvw", u, v, w
 
   if (!u) {
     print "preselecting corner"
@@ -116,10 +116,10 @@ function reconstruct_row(edges, grid, row, col, u, v, w,		r) {
     print "reconstruct_layers:", "r", r
   }
 
-  reconstruct_col(edges, grid, row, col, u, v, w)
+  reconstruct_col(edges, grid, row, 0, u, v, w)
   if (v && r) {
     # More layers present, continue
-    reconstruct_row(edges, grid, row + 1, col, v, "", r)
+    reconstruct_row(edges, grid, row + 1, v, "", r)
   }
 }
 

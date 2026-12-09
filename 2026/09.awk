@@ -40,10 +40,14 @@ function base_time(trace) {
   }
 }
 
+function position_factor(row, col) {
+  return 1 + (row - 1) + 1000 * (col - 1)
+}
+
 function total_time(grid,		time) {
   for (row in grid) {
     for (col in grid[row]) {
-      time += base_time(grid[row][col]) * (1 + (row - 1) + 1000 * (col - 1))
+      time += base_time(grid[row][col]) * position_factor(row, col)
     }
   }
   return time

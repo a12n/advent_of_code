@@ -23,6 +23,4 @@ BEGIN {
       exit 1
     }
   }
-  n_rows = NR
-  n_cols = max(n_cols, NF)
 }

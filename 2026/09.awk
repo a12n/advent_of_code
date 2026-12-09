@@ -2,23 +2,24 @@ BEGIN {
   FS = ""
 }
 
+function parse_trace(str) {
+  switch (str) {
+  case "#": return 0x00
+  case "|": return 0x01
+  case "-": return 0x02
+  case "F": return 0x04
+  case "7": return 0x08
+  case "L": return 0x10
+  case "J": return 0x20
+  case ".": return 0x3F
+  }
+  return -1
+}
+
 {
   row = NR
   for (col = 1; col <= NF; col++) {
-    switch ($col) {
-    case "#":
-    case "-":
-    case "7":
-    case "F":
-    case "J":
-    case "L":
-    case "|":
-      grid[row][col] = $col
-      break;
-    case ".":
-      # Ignore
-      break;
-    default:
+    if ((grid[row][col] = parse_trace($col)) == -1) {
       print "invalid input", $col, "at", row "," col > "/dev/stderr"
       exit 1
     }
@@ -31,12 +32,12 @@ function reconstruct(grid) {
 
 function base_time(trace) {
   switch (trace) {
-  case "|": return 2
-  case "-": return 3
-  case "F": return 5
-  case "7": return 7
-  case "L": return 11
-  case "J": return 13
+  case 0x01: return 2           # vertical
+  case 0x02: return 3           # horizontal
+  case 0x04: return 5           # top left
+  case 0x08: return 7           # top right
+  case 0x10: return 11          # bottom left
+  case 0x20: return 13          # bottom right
   }
 }
 

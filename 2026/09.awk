@@ -2,7 +2,7 @@ BEGIN {
   FS = ""
 }
 
-function parse_trace(str) {
+function parse_tile(str) {
   switch (str) {
   case "#": return 0x00
   case "|": return 0x01
@@ -19,15 +19,15 @@ function parse_trace(str) {
 {
   row = NR
   for (col = 1; col <= NF; col++) {
-    if ((grid[row][col] = parse_trace($col)) == -1) {
+    if ((grid[row][col] = parse_tile($col)) == -1) {
       print "invalid input", $col, "at", row "," col > "/dev/stderr"
       exit 1
     }
   }
 }
 
-function decided(trace) {
-  switch (trace) {
+function decided(tile) {
+  switch (tile) {
   case 0x00:                    # damaged
   case 0x01:                    # vertical
   case 0x02:                    # horizontal
@@ -43,8 +43,8 @@ function reconstruct(grid) {
   # TODO
 }
 
-function base_time(trace) {
-  switch (trace) {
+function base_time(tile) {
+  switch (tile) {
   case 0x01: return 2           # vertical
   case 0x02: return 3           # horizontal
   case 0x04: return 5           # top left

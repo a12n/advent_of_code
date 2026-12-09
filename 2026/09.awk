@@ -28,13 +28,13 @@ function parse_tile(str) {
 
 function decided(tile) {
   switch (tile) {
-  case 0x00:                    # damaged
-  case 0x01:                    # vertical
-  case 0x02:                    # horizontal
-  case 0x04:                    # top left
-  case 0x08:                    # top right
-  case 0x10:                    # bottom left
-  case 0x20:                    # bottom right
+  case 0x00: # obstruction
+  case 0x01: # vertical
+  case 0x02: # horizontal
+  case 0x04: # top left
+  case 0x08: # top right
+  case 0x10: # bottom left
+  case 0x20: # bottom right
     return 1
   }
 }

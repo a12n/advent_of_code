@@ -3,7 +3,8 @@
 @include "09"
 
 END {
-  printf(grid::format(board, format, ".")) > "/dev/stderr"
+  printf("Input" ORS grid::format(board, format, ".")) > "/dev/stderr"
   reconstruct(board)
+  printf("Reconstruct" ORS grid::format(board, format, ".")) > "/dev/stderr"
   print total_time(board)
 }

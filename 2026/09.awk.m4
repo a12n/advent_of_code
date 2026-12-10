@@ -90,7 +90,7 @@ BEGIN {
   base_time[BOTTOM_RIGHT] = 13
 }
 
-function reconstruct(board,		row, col, q, p, tile, neighbor) {
+function reconstruct(board,		row, col, qu, pos, neighbor, dir, tile, or_mask, and_mask) {
   for (row in board) {
     for (col in board[row]) {
       if (board[row][col] != OBSTRUCTION && !(board[row][col] in decided)) {
@@ -100,9 +100,9 @@ function reconstruct(board,		row, col, q, p, tile, neighbor) {
   }
 
   while (queue::size(qu) != 0) {
-    split(queue::take(qu), p, ",")
-    row = p[1]
-    col = p[2]
+    split(queue::take(qu), pos, ",")
+    row = pos[1]
+    col = pos[2]
 
     if (board[row][col] == OBSTRUCTION || board[row][col] in decided) {
       continue
@@ -126,8 +126,7 @@ function reconstruct(board,		row, col, q, p, tile, neighbor) {
       and_mask = and(and_mask, or_mask)
     }
 
-    tile = and(board[row][col], and_mask)
-    if (tile != board[row][col]) {
+    if ((tile = and(board[row][col], and_mask)) != board[row][col]) {
       board[row][col] = tile
       if (grid::has(board, row - 1, col)) queue::add(qu, (row - 1) "," col)
       if (grid::has(board, row, col - 1)) queue::add(qu, row "," (col - 1))

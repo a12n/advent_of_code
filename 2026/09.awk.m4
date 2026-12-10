@@ -43,7 +43,6 @@ BEGIN {
   opposite[RIGHT] = LEFT
   opposite[DOWN] = UP
 
-  decided[OBSTRUCTION] = ""
   decided[VERTICAL] = ""
   decided[HORIZONTAL] = ""
   decided[TOP_LEFT] = ""
@@ -79,7 +78,7 @@ BEGIN {
 function reconstruct(board,		row, col, q, p, tile, neighbor) {
   for (row in board) {
     for (col in board[row]) {
-      if (!(board[row][col] in decided)) {
+      if (board[row][col] != OBSTRUCTION && !(board[row][col] in decided)) {
         queue::add(qu, row "," col)
       }
     }

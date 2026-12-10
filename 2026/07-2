@@ -3,6 +3,7 @@
 @include "07"
 
 function derive_rcp_from(		x, a) {
+  print "------", "Reciprocal From", "------" > "/dev/stderr"
   # If X = A + α, then A = X - α
   for (x in from) {
     for (a in from[x]) {
@@ -13,6 +14,7 @@ function derive_rcp_from(		x, a) {
 }
 
 function derive_lincomb(		x, a, b) {
+  print "------", "Linear Combinations", "------" > "/dev/stderr"
   # If X between A and B, then:
   # X = (A + B) / 2
   # 2 X = A + B
@@ -33,6 +35,7 @@ function derive_lincomb(		x, a, b) {
 
 
 function derive_overlap_between(		x, a, b, y, c, d) {
+  print "------", "Between Overlaps", "------" > "/dev/stderr"
   for (x in between) {
     for (a in between[x]) {
       for (b in between[x][a]) {

@@ -10,12 +10,15 @@ function get(g, row, col,		def) {
 
 # Parse Awk record as grid row NR. Each field up to NF is parsed as
 # grid element in the corresponding column.
-function parse(g, symbols,		col) {
+function parse(g, symbols, empty,		col) {
   for (col = 1; col <= NF; col++) {
-    if (!($col in symbols)) {
+    if ($col in symbols) {
+      g[NR][col] = symbols[$col]
+    } else if ($col == empty) {
+      # Ignore empty
+    } else {
       return 0
     }
-    g[NR][col] = symbols[$col]
   }
   return 1
 }

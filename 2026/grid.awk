@@ -12,12 +12,16 @@ function get(g, row, col,		def) {
 # grid element in the corresponding column.
 function parse(g, symbols, empty,		col) {
   for (col = 1; col <= NF; col++) {
-    if ($col in symbols) {
-      g[NR][col] = symbols[$col]
-    } else if ($col == empty) {
-      # Ignore empty
+    if (isarray(symbols)) {
+      if ($col in symbols) {
+        g[NR][col] = symbols[$col]
+      } else if ($col == empty) {
+        # Ignore empty
+      } else {
+        return 0
+      }
     } else {
-      return 0
+      g[NR][col] = $col
     }
   }
   return 1

@@ -3,6 +3,6 @@
 @include "09"
 
 END {
-  reconstruct(grid)
-  print total_time(grid)
+  reconstruct(board)
+  print total_time(board)
 }

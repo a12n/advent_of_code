@@ -1,0 +1,9 @@
+#!/usr/bin/gawk -E
+
+@include "10"
+
+END {
+  for (i in regions) {
+    printf(i ORS grid::format(regions[i], format, ".")) > "/dev/stderr"
+  }
+}

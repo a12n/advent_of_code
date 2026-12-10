@@ -1,6 +1,5 @@
 # -*- mode: awk -*-
 changecom()dnl
-define(OBSTRUCTION,  0x00)dnl
 define(VERTICAL,     0x01)dnl
 define(HORIZONTAL,   0x02)dnl
 define(TOP_LEFT,     0x04)dnl
@@ -8,6 +7,7 @@ define(TOP_RIGHT,    0x08)dnl
 define(BOTTOM_LEFT,  0x10)dnl
 define(BOTTOM_RIGHT, 0x20)dnl
 define(UNDECIDED,    0x3F)dnl
+define(OBSTRUCTION,  0x40)dnl
 dnl
 define(UP,    1)dnl
 define(LEFT,  2)dnl
@@ -100,9 +100,13 @@ function reconstruct(board,		row, col, q, p, tile, neighbor) {
 
     and_mask = UNDECIDED
     for (dir in neighbor) {
-      or_mask = OBSTRUCTION
-      for (tile in decided) {
-        or_mask = or(or_mask, allows[opposite[dir]][and(neighbor[dir], tile)])
+      or_mask = 0
+      if (neighbor[dir] == OBSTRUCTION) {
+        or_mask = allows[opposite[dir]][OBSTRUCTION]
+      } else {
+        for (tile in decided) {
+          or_mask = or(or_mask, allows[opposite[dir]][and(neighbor[dir], tile)])
+        }
       }
       and_mask = and(and_mask, or_mask)
     }

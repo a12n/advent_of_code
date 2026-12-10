@@ -51,9 +51,11 @@ function extent(g, min, max,		row, col) {
   delete max[1]
   delete max[2]
   for (row in g) {
+    row = int(row)
     if (!(1 in min) || row < min[1]) min[1] = row
     if (!(1 in max) || row > max[1]) max[1] = row
     for (col in g[row]) {
+      col = int(col)
       if (!(2 in min) || col < min[2]) min[2] = col
       if (!(2 in max) || col > max[2]) max[2] = col
     }

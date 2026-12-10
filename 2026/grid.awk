@@ -8,6 +8,18 @@ function get(g, row, col,		def) {
   return has(g, row, col) ? g[row][col] : def
 }
 
+# Parse Awk record as grid row NR. Each field up to NF is parsed as
+# grid element in the corresponding column.
+function parse(g, symbols,		col) {
+  for (col = 1; col <= NF; col++) {
+    if (!($col in symbols)) {
+      return 0
+    }
+    g[NR][col] = symbols[$col]
+  }
+  return 1
+}
+
 function format(g, symbols, empty, min, max,		row, col, str) {
   if (!(1 in min && 2 in min &&
         1 in max && 2 in max)) {

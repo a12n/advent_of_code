@@ -1,28 +1,29 @@
+@include "grid"
+
 BEGIN {
   FS = ""
-}
 
-function parse_tile(str) {
-  switch (str) {
-  case "#": return 0x00
-  case "|": return 0x01
-  case "-": return 0x02
-  case "F": return 0x04
-  case "7": return 0x08
-  case "L": return 0x10
-  case "J": return 0x20
-  case ".": return 0x3F
-  }
-  return -1
+  parse["#"] = 0x00
+  parse["|"] = 0x01
+  parse["-"] = 0x02
+  parse["F"] = 0x04
+  parse["7"] = 0x08
+  parse["L"] = 0x10
+  parse["J"] = 0x20
+  parse["."] = 0x3F
+
+  format[0x00] = "█"
+  format[0x01] = "│"
+  format[0x02] = "─"
+  format[0x04] = "┌"
+  format[0x08] = "┐"
+  format[0x10] = "└"
+  format[0x20] = "┘"
 }
 
 {
-  row = NR
-  for (col = 1; col <= NF; col++) {
-    if ((grid[row][col] = parse_tile($col)) == -1) {
-      print "invalid input", $col, "at", row "," col > "/dev/stderr"
-      exit 1
-    }
+  if (!grid::parse(board, parse)) {
+    exit 1
   }
 }
 

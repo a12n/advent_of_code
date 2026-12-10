@@ -1,0 +1,42 @@
+@namespace "grid"
+
+function has(g, row, col) {
+  return row in g && col in g[row]
+}
+
+function get(g, row, col,		def) {
+  return has(g, row, col) ? g[row][col] : def
+}
+
+function format(g, symbols, empty, min, max,		row, col, str) {
+  if (!(1 in min && 2 in min &&
+        1 in max && 2 in max)) {
+    extent(g, min, max)
+  }
+  for (row = min[1]; row <= max[1]; row++) {
+    for (col = min[2]; col <= max[2]; col++) {
+      if (has(g, row, col) && g[row][col] in symbols) {
+        str = str symbols[g[row][col]]
+      } else {
+        str = str empty
+      }
+    }
+    str = str ORS
+  }
+  return str
+}
+
+function extent(g, min, max,		row, col) {
+  delete min[1]
+  delete min[2]
+  delete max[1]
+  delete max[2]
+  for (row in g) {
+    if (!(1 in min) || row < min[1]) min[1] = row
+    if (!(1 in max) || row > max[1]) max[1] = row
+    for (col in g[row]) {
+      if (!(2 in min) || col < min[2]) min[2] = col
+      if (!(2 in max) || col > max[2]) max[2] = col
+    }
+  }
+}

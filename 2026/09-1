@@ -3,6 +3,7 @@
 @include "09"
 
 END {
+  printf(grid::format(board, format, ".")) > "/dev/stderr"
   reconstruct(board)
   print total_time(board)
 }

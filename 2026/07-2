@@ -52,6 +52,20 @@ function derive_overlap_between(		x, a, b, y, c, d) {
                 print fmt_from(x, y) > "/dev/stderr"
               }
 
+              # …and X between A and C, then B == C
+              # "WWMN is between TBDQS and STCHNK"
+              # "WWMN is between GWWJK and TBDQS"
+              if (y == x) {
+                if (a == c && b != d) {
+                  scal(0, from[b][d])
+                  print fmt_from(b, d) > "/dev/stderr"
+                }
+                if (a == d && b != c) {
+                  scal(0, from[b][c])
+                  print fmt_from(b, c) > "/dev/stderr"
+                }
+              }
+
             }
           }
         }

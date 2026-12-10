@@ -12,7 +12,7 @@ function get(g, row, col,		def) {
 # grid element in the corresponding column.
 function parse(g, symbols, empty,		col) {
   for (col = 1; col <= NF; col++) {
-    if (isarray(symbols)) {
+    if (awk::isarray(symbols)) {
       if ($col in symbols) {
         g[NR][col] = symbols[$col]
       } else if ($col == empty) {

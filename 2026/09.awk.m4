@@ -103,6 +103,8 @@ function reconstruct(board,		row, col, q, p, tile, neighbor) {
       or_mask = 0
       if (neighbor[dir] == OBSTRUCTION) {
         or_mask = allows[opposite[dir]][OBSTRUCTION]
+      } else if (neighbor[dir] == UNDECIDED) {
+        or_mask = UNDECIDED
       } else {
         for (tile in decided) {
           or_mask = or(or_mask, allows[opposite[dir]][and(neighbor[dir], tile)])

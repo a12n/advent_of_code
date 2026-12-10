@@ -104,7 +104,7 @@ function reconstruct(board,		row, col, q, p, tile, neighbor) {
     row = p[1]
     col = p[2]
 
-    if (board[row][col] in decided) {
+    if (board[row][col] == OBSTRUCTION || board[row][col] in decided) {
       continue
     }
 

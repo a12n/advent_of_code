@@ -5,11 +5,6 @@
 BEGIN {
   FS = ""
 
-  parse["#"] = "#"
-  parse["."] = "."
-  parse["@"] = "@"
-  parse["S"] = "S"
-
   format["#"] = "█"
   format["."] = "."
   format["@"] = "@"
@@ -19,7 +14,7 @@ BEGIN {
 }
 
 NF != 0 {
-  if (!grid::parse(regions[i], parse)) {
+  if (!grid::parse(regions[i])) {
     exit 1
   }
 }

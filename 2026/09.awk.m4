@@ -90,6 +90,10 @@ function reconstruct(board,		row, col, q, p, tile, neighbor) {
     row = p[1]
     col = p[2]
 
+    if (board[row][col] in decided) {
+      continue
+    }
+
     neighbor[UP] = grid::get(board, row - 1, col, OBSTRUCTION)
     neighbor[LEFT] = grid::get(board, row, col - 1, OBSTRUCTION)
     neighbor[RIGHT] = grid::get(board, row, col + 1, OBSTRUCTION)

@@ -2,6 +2,29 @@
 
 @include "07"
 
+function derive_same_from(		x, a, y, b) {
+  print "------", "Same From", "------" > "/dev/stderr"
+  for (x in from) {
+    for (a in from[x]) {
+
+      for (y in from) {
+        for (b in from[y]) {
+
+          if ((x != y) &&
+              (a == b) &&
+              (from[x][a][1] == from[y][b][1] &&
+               from[x][a][2] == from[y][b][2])) {
+            scal(0, from[x][y])
+            print fmt_from(x, y) > "/dev/stderr"
+          }
+
+        }
+      }
+
+    }
+  }
+}
+
 function derive_rcp_from(		x, a) {
   print "------", "Reciprocal From", "------" > "/dev/stderr"
   # If X = A + α, then A = X - α
@@ -79,6 +102,7 @@ ENDFILE {
   print "---", "Derived Rules", "---" > "/dev/stderr"
   derive_overlap_between()
   derive_lincomb()
+  derive_same_from()
   derive_rcp_from()
 }
 

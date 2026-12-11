@@ -31,3 +31,18 @@
 # acc₁₁ = acc₁₀ if acc₁₀ >= 2385
 # ------------------------------
 # 2026 = acc₁₁ + -359
+
+@include "11"
+
+function run(prog, acc,		ip) {
+  for (ip = 1; ip <= length(prog); ip++) {
+    if (!prog[ip][3] || eval(prog[ip][3], acc, prog[ip][4])) {
+      acc = eval(prog[ip][1], prog[ip][2], acc)
+    }
+  }
+  return acc
+}
+
+END {
+  print run(prog, 2026)
+}

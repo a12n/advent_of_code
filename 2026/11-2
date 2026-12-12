@@ -55,3 +55,51 @@
 # 2026 = acc₁₁ + -359
 # 2026 + 359 = acc₁₁
 # 2385 = acc₁₁
+
+@include "11"
+@include "interval"
+
+function cond_interval(op, arg) {
+  switch (op) {
+  case "<" : return interval::mk("-inf", arg - 1)
+  case ">" : return interval::mk(arg + 1, "+inf")
+  default  : exit 1
+  }
+}
+
+function compl_cond_interval(op, arg) {
+  switch (op) {
+  case "<" : return interval::mk(arg, "+inf")
+  case ">" : return interval::mk("-inf", arg)
+  default  : exit 1
+  }
+}
+
+function uneval(acc, op, arg) {
+  switch (op) {
+  case "+" : return interval_set::subt(acc, arg)
+  case "-" : return interval_set::mul(interval_set::subt(acc, arg), -1)
+  default  : exit 1
+  }
+}
+
+function unrun(prog, acc,		ip, cond_acc, compl_cond_acc) {
+  for (ip = length(prog); ip > 0; ip--) {
+    if (prog[ip][3]) {
+      cond_acc = uneval(acc, prog[ip][1], prog[ip][2])
+      cond_acc = interval_set::inter(cond_acc, cond_interval(prog[ip][3], prog[ip][4]))
+
+      compl_cond_acc = acc
+      compl_cond_acc = interval_set::inter(compl_cond_acc, compl_cond_interval(prog[ip][3], prog[ip][4]))
+
+      acc = interval_set::union(cond_acc, compl_cond_acc)
+    } else {
+      acc = uneval(acc, prog[ip][1], prog[ip][2])
+    }
+  }
+  return acc
+}
+
+END {
+  print interval_set::size(unrun(prog, 2026))
+}

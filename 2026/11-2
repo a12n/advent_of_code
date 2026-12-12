@@ -85,6 +85,8 @@ function uneval(acc, op, arg) {
 
 function unrun(prog, acc,		ip, cond_acc, compl_cond_acc) {
   for (ip = length(prog); ip > 0; ip--) {
+    print "unrun", ip, "op", prog[ip][1], prog[ip][2], "cond", prog[ip][3], prog[ip][4] > "/dev/stderr"
+
     if (prog[ip][3]) {
       cond_acc = uneval(acc, prog[ip][1], prog[ip][2])
       cond_acc = interval_set::inter(cond_acc, cond_interval(prog[ip][3], prog[ip][4]))
@@ -97,6 +99,7 @@ function unrun(prog, acc,		ip, cond_acc, compl_cond_acc) {
       acc = uneval(acc, prog[ip][1], prog[ip][2])
     }
   }
+  print "unrun", acc > "/dev/stderr"
   return acc
 }
 

@@ -114,3 +114,85 @@ function compare(s, t,		a, b, c, d) {
     }
   }
 }
+
+@namespace "interval_set"
+
+function add(s, t,		a, i) {
+  unpack(s, a)
+  for (i in a) {
+    a[i] = interval::add(a[i], t)
+  }
+  return pack(a)
+}
+
+function subt(s, t,		a, i) {
+  unpack(s, a)
+  for (i in a) {
+    a[i] = interval::subt(a[i], t)
+  }
+  return pack(a)
+}
+
+function mul(s, t,		a, i) {
+  unpack(s, a)
+  for (i in a) {
+    a[i] = interval::mul(a[i], t)
+  }
+  return pack(a)
+}
+
+function inter(s, t,		a, b, c, i, j) {
+  if (s == "") {
+    return s
+  } else if (t == "") {
+    return t
+  }
+  unpack(s, a)
+  unpack(t, b)
+  delete c
+  for (i in a) {
+    for (j in b) {
+      c[length(c) + 1] = interval::inter(a[i], b[j])
+    }
+  }
+  return pack(c)
+}
+
+function union(s, t,		a, b, j) {
+  if (s == "") {
+    return t
+  } else if (t == "") {
+    return s
+  }
+  unpack(s, a)
+  unpack(t, b)
+  for (j in b) {
+    a[length(a) + 1] = b[j]
+  }
+  return pack(a)
+}
+
+function size(s,		a, i, n) {
+  unpack(s, a)
+  for (i in a) {
+    n += interval::size(a[i])
+  }
+  return n
+}
+
+function unpack(s, a) {
+  split(s, a, ",")
+}
+
+function pack(a,		n, i, j, s, t) {
+  awk::asort(a, a, "interval::compare")
+
+  # TODO: Merge adjacent intervals
+
+  for (i in a) {
+    if (s != "") s = s ","
+    s = s a[i]
+  }
+
+  return s
+}

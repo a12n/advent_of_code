@@ -93,7 +93,8 @@ function size(s) {
   return (s == "") ? 0 : (upper(s) - lower(s) + 1)
 }
 
-function compare(s, t,		a, b, c, d) {
+# Comparison function for asort()
+function _compare(i, s, j, t) {
   if (s == "") {
     return -1
   } else if (t == "") {
@@ -185,7 +186,7 @@ function unpack(s, a) {
 }
 
 function pack(a,		n, i, j, s, t) {
-  awk::asort(a, a, "interval::compare")
+  n = awk::asort(a, a, "interval::_compare")
 
   # TODO: Merge adjacent intervals
 

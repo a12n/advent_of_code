@@ -62,7 +62,6 @@ function mul(s, t,		a, b, c, d, ac, ad, bc, bd) {
             awk::max(awk::max(ac, ad), awk::max(bc, bd)))
 }
 
-# S = S ∩ T
 function inter(s, t) {
   if (disjoint(s, t)) {
     return
@@ -71,7 +70,6 @@ function inter(s, t) {
             awk::min(upper(s), upper(t)))
 }
 
-# S = S ∪ T
 function union(s, t) {
   if (s == "") {
     return t
@@ -90,7 +88,7 @@ function union(s, t) {
             awk::max(upper(s), upper(t)))
 }
 
-# Number of integer elements in the set, thus +1.
+# Number of integer elements in the set, needs the +1.
 function size(s) {
   return (s == "") ? 0 : (upper(s) - lower(s) + 1)
 }

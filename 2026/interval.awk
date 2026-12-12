@@ -187,8 +187,18 @@ function unpack(s, a) {
 
 function pack(a,		n, i, j, s, t) {
   n = awk::asort(a, a, "interval::_compare")
-
-  # TODO: Merge adjacent intervals
+  i = 1
+  j = 2
+  while (i <= n && j <= n) {
+    if ((t = interval::union(a[i], a[j])) != "") {
+      a[i] = t
+      delete a[j]
+      j++
+    } else {
+      i++
+      j++
+    }
+  }
 
   for (i in a) {
     if (s != "") s = s ","

@@ -116,6 +116,8 @@ function _compare(i, s, j, t) {
   }
 }
 
+# Packed representation as string. Immutable and easy to inspect with
+# a print(), but quite slow for day 11 part 2.
 @namespace "interval_set"
 
 function add(s, t,		a, i) {

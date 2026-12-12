@@ -92,3 +92,25 @@ function union(s, t) {
 function size(s) {
   return (s == "") ? 0 : (upper(s) - lower(s) + 1)
 }
+
+function compare(s, t,		a, b, c, d) {
+  if (s == "") {
+    return -1
+  } else if (t == "") {
+    return 1
+  }
+
+  if ((a = lower(s)) < (c = lower(t))) {
+    return -1
+  } else if (a > c) {
+    return 1
+  } else {
+    if ((b = upper(s)) < (d = upper(t))) {
+      return -1
+    } else if (b > d) {
+      return 1
+    } else {
+      return 0
+    }
+  }
+}

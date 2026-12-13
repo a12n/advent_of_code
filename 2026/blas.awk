@@ -1,3 +1,5 @@
+@include "aoc"
+
 function axpy(a, x, y) {
   y[1] += a * x[1]
   y[2] += a * x[2]

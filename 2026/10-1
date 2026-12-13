@@ -12,10 +12,10 @@ function fewest_instructions(region, row, col, seen,		qu, state, dist, drow, dco
     row = state[2]
     col = state[3]
 
-    print "fewest_instructions", "dist", dist, "row", row, "col", col, "tile", region[row][col] > "/dev/stderr"
+    print "dist", dist, "row", row, "col", col, "tile", region[row][col] > "/dev/stderr"
 
     if (region[row][col] == "S") {
-      print "fewest_instructions", dist > "/dev/stderr"
+      print "done", dist > "/dev/stderr"
       return dist
     }
 

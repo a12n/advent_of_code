@@ -10,16 +10,16 @@ BEGIN {
   format["@"] = "@"
   format["S"] = "S"
 
-  i = 1
+  reg = 1
 }
 
 NF != 0 {
-  if (!grid::parse(regions[i])) {
+  if (!grid::parse(regions[reg])) {
     exit 1
   }
 }
 
 NF == 0 {
   NR = 0
-  i++
+  reg++
 }

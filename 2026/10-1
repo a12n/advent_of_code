@@ -3,7 +3,7 @@
 @include "10"
 
 END {
-  for (i in regions) {
-    printf(i ORS grid::format(regions[i], format, ".")) > "/dev/stderr"
+  for (reg in regions) {
+    printf(reg ORS grid::format(regions[reg], format, ".")) > "/dev/stderr"
   }
 }

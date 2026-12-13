@@ -4,6 +4,7 @@
 
 BEGIN {
   FS = ""
+  PROCINFO["sorted_in"] = "@ind_num_asc"
 
   format["#"] = "█"
   format["."] = "."

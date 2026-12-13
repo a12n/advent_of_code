@@ -3,7 +3,7 @@
 @include "10"
 @include "queue"
 
-function fewest_instructions(region, row, col, map,		qu, state, dist, drow, dcol) {
+function fewest_instructions(region, row, col, seen,		qu, state, dist, drow, dcol) {
   queue::add(qu, 0 SUBSEP row SUBSEP col)
 
   while (queue::size(qu) != 0) {
@@ -19,7 +19,7 @@ function fewest_instructions(region, row, col, map,		qu, state, dist, drow, dcol
       return dist
     }
 
-    map[row, col] = ""
+    seen[row, col] = ""
 
     for (drow = -1; drow <= 1; drow++) {
       for (dcol = -1; dcol <= 1; dcol++) {
@@ -27,7 +27,7 @@ function fewest_instructions(region, row, col, map,		qu, state, dist, drow, dcol
           continue
         }
 
-        if ((row + drow, col + dcol) in map) {
+        if ((row + drow, col + dcol) in seen) {
           continue
         }
 
@@ -41,12 +41,12 @@ function fewest_instructions(region, row, col, map,		qu, state, dist, drow, dcol
   }
 }
 
-function move_robots(region,		row, col, sum, map) {
-  delete map
+function move_robots(region,		row, col, sum, seen) {
+  delete seen
   for (row in region) {
     for (col in region[row]) {
       if (region[row][col] == "@") {
-        sum += fewest_instructions(region, row, col, map)
+        sum += fewest_instructions(region, row, col, seen)
       }
     }
   }

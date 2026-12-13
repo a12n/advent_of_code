@@ -33,6 +33,7 @@ function finished(region, robots,		i) {
 }
 
 function fewest_broadcast(region, robots, seen,		i, qu, robots2, dist, drow, dcol) {
+  delete robots2
   delete seen
 
   queue::add(qu, pack_state(0, robots))
@@ -55,8 +56,6 @@ function fewest_broadcast(region, robots, seen,		i, qu, robots2, dist, drow, dco
         if (drow == dcol || drow == -dcol) {
           continue
         }
-
-        delete robots2
 
         for (i in robots) {
           robots2[i][1] = robots[i][1]

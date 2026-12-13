@@ -32,7 +32,7 @@ function finished(region, robots,		i) {
   return 1
 }
 
-function fewest_broadcast(region, robots, seen,		i, qu, robots2, dist, drow, dcol) {
+function fewest_broadcast(region, robots, shelters,		seen, i, qu, robots2, dist, drow, dcol) {
   delete robots2
   delete seen
 
@@ -81,21 +81,30 @@ function fewest_broadcast(region, robots, seen,		i, qu, robots2, dist, drow, dco
   }
 }
 
-function broadcast_robots(region,		row, col, i, robots) {
+function broadcast_robots(region,		row, col, i, robots, shelters) {
   delete robots
+  delete shelters
 
   for (row in region) {
     for (col in region[row]) {
       if (region[row][col] == "@") {
-        print "robot at", row, col > "/dev/stderr"
         i = length(robots) + 1
+        print "robot", i, "at", row, col > "/dev/stderr"
         robots[i][1] = row
         robots[i][2] = col
+      } else if (region[row][col] == "S") {
+        # XXX: Shelter coordinates are expected in the same order as
+        # the corresponding robots. It's true for sample and puzzle
+        # input, but may not be true in general.
+        i = length(shelters) + 1
+        print "shelter", i, "at", row, col > "/dev/stderr"
+        shelters[i][1] = row
+        shelters[i][2] = col
       }
     }
   }
 
-  return fewest_broadcast(region, robots)
+  return fewest_broadcast(region, robots, shelters)
 }
 
 END {

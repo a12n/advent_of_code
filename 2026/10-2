@@ -1,0 +1,109 @@
+#!/usr/bin/gawk -E
+
+@include "10"
+@include "queue"
+
+function pack_state(dist, robots,		i, s) {
+  s = dist
+  for (i in robots) {
+    s = s "," robots[i][1]
+    s = s "," robots[i][2]
+  }
+  return s
+}
+
+function unpack_state(s, robots,		a, i) {
+  if (split(s, a, ",") != (2 * length(robots) + 1)) {
+    exit 1
+  }
+  for (i in robots) {
+    robots[i][1] = a[2 * i]
+    robots[i][2] = a[2 * i + 1]
+  }
+  return a[1]
+}
+
+function finished(region, robots,		i) {
+  for (i in robots) {
+    if (region[robots[i][1]][robots[i][2]] != "S") {
+      return 0
+    }
+  }
+  return 1
+}
+
+function fewest_broadcast(region, robots, seen,		i, qu, robots2, dist, drow, dcol) {
+  delete seen
+
+  queue::add(qu, pack_state(0, robots))
+
+  while (queue::size(qu) != 0) {
+    dist = unpack_state(queue::take(qu), robots)
+
+    # print "fewest_broadcast", "state", dist, "queue", queue::size(qu) > "/dev/stderr"
+
+    if (finished(region, robots)) {
+      print "fewest_broadcast", "done", dist > "/dev/stderr"
+      return dist
+    }
+
+    # print "fewest_broadcast", "remember state", pack_state("", robots) > "/dev/stderr"
+    seen[pack_state("", robots)] = ""
+
+    for (drow = -1; drow <= 1; drow++) {
+      for (dcol = -1; dcol <= 1; dcol++) {
+        if (drow == dcol || drow == -dcol) {
+          continue
+        }
+
+        delete robots2
+
+        for (i in robots) {
+          robots2[i][1] = robots[i][1]
+          robots2[i][2] = robots[i][2]
+          if (grid::get(region, robots[i][1] + drow, robots[i][2] + dcol, "#") == "#") {
+            # print "fewest_broadcast", "move", drow, dcol, "robot", i, "can't move" > "/dev/stderr"
+            continue
+          }
+          robots2[i][1] += drow
+          robots2[i][2] += dcol
+          # print "fewest_broadcast", "move", drow, dcol, "robot", i, "moved from", robots[i][1], robots[i][2], "to", robots2[i][1], robots2[i][2] > "/dev/stderr"
+        }
+
+        if (pack_state("", robots2) in seen) {
+          # print "fewest_broadcast", "already seen", pack_state("", robots2) > "/dev/stderr"
+          continue
+        }
+
+        # print "fewest_broadcast", "enqueue state", pack_state(dist + 1, robots2) > "/dev/stderr"
+        queue::add(qu, pack_state(dist + 1, robots2))
+      }
+    }
+  }
+}
+
+function broadcast_robots(region,		row, col, i, robots) {
+  delete robots
+
+  for (row in region) {
+    for (col in region[row]) {
+      if (region[row][col] == "@") {
+        print "broadcast_robots", "robot", row, col > "/dev/stderr"
+        i = length(robots) + 1
+        robots[i][1] = row
+        robots[i][2] = col
+      }
+    }
+  }
+
+  return fewest_broadcast(region, robots)
+}
+
+END {
+  prod = 1
+  for (reg in regions) {
+    printf(reg ORS grid::format(regions[reg], format, ".")) > "/dev/stderr"
+    prod *= broadcast_robots(regions[reg])
+  }
+  print prod
+}

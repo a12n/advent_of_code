@@ -55,8 +55,6 @@ function fewest_broadcast(region, robots, shelters,		state, state2, dists, i, qu
     dist = dists[state]
     unpack_state(state, robots)
 
-    # print "state", dist, "queue", queue::size(qu) > "/dev/stderr"
-
     if (finished(robots, shelters)) {
       print "done", dist > "/dev/stderr"
       return dist
@@ -80,12 +78,9 @@ function fewest_broadcast(region, robots, shelters,		state, state2, dists, i, qu
 
         state2 = pack_state(robots2)
         if (state2 in dists && dists[state2] <= (dist + 1)) {
-          # print "already seen", pack_state("", robots2) > "/dev/stderr"
           continue
         }
         dists[state2] = dist + 1
-
-        # print "enqueue state", pack_state(dist + 1, robots2) > "/dev/stderr"
         priority_queue::add(qu, state2, (dist + 1) + heuristic(robots2, shelters))
       }
     }

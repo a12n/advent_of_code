@@ -34,10 +34,14 @@ function format(g, symbols, empty, min, max,		row, col, str) {
   }
   for (row = min[1]; row <= max[1]; row++) {
     for (col = min[2]; col <= max[2]; col++) {
-      if (has(g, row, col) && g[row][col] in symbols) {
-        str = str symbols[g[row][col]]
+      if (awk::isarray(symbols)) {
+        if (has(g, row, col) && g[row][col] in symbols) {
+          str = str symbols[g[row][col]]
+        } else {
+          str = str (empty ? empty : " ")
+        }
       } else {
-        str = str empty
+        str = str g[row][col]
       }
     }
     str = str ORS

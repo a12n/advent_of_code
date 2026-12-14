@@ -1,0 +1,38 @@
+#!/usr/bin/gawk -E
+
+@include "grid"
+
+BEGIN {
+  FS = ""
+  delete mundane
+  delete recursive
+  mode = "room"
+}
+
+/^Room/ && mode == "room" {
+  room = $7
+}
+
+NF == 0 {
+  mode = (mode == "room" ? "recursive" :
+          mode == "recursive" ? "mundane" :
+          mode == "mundane" ? "end" :
+          mode == "end" ? "room" : "")
+}
+
+NF != 0 && mode == "recursive" {
+  grid::parse(recursive[room])
+}
+
+NF != 0 && mode == "mundane" {
+  grid::parse(mundane[room])
+}
+
+END {
+  for (room in recursive) {
+    printf("--- Room " room " ---" ORS                  \
+           grid::format(recursive[room])                \
+           ORS                                          \
+           grid::format(mundane[room])) > "/dev/stderr"
+  }
+}

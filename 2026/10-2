@@ -3,24 +3,22 @@
 @include "10"
 @include "queue"
 
-function pack_state(dist, robots,		i, s) {
-  s = dist
+function pack_state(robots,		i, s) {
   for (i in robots) {
-    s = s "," robots[i][1]
+    s = s (s ? "," : "") robots[i][1]
     s = s "," robots[i][2]
   }
   return s
 }
 
 function unpack_state(s, robots,		a, i) {
-  if (split(s, a, ",") != (2 * length(robots) + 1)) {
+  if (split(s, a, ",") != (2 * length(robots))) {
     exit 1
   }
   for (i in robots) {
-    robots[i][1] = a[2 * i]
-    robots[i][2] = a[2 * i + 1]
+    robots[i][1] = a[2 * i - 1]
+    robots[i][2] = a[2 * i]
   }
-  return a[1]
 }
 
 function finished(region, robots,		i) {
@@ -32,14 +30,18 @@ function finished(region, robots,		i) {
   return 1
 }
 
-function fewest_broadcast(region, robots, shelters,		seen, i, qu, robots2, dist, drow, dcol) {
+function fewest_broadcast(region, robots, shelters,		state, state2, dists, i, qu, robots2, dist, drow, dcol) {
+  delete dists
   delete robots2
-  delete seen
 
-  queue::add(qu, pack_state(0, robots))
+  state = pack_state(robots)
+  dists[state] = 0
+  queue::add(qu, state)
 
   while (queue::size(qu) != 0) {
-    dist = unpack_state(queue::take(qu), robots)
+    state = queue::take(qu)
+    dist = dists[state]
+    unpack_state(state, robots)
 
     # print "state", dist, "queue", queue::size(qu) > "/dev/stderr"
 
@@ -47,9 +49,6 @@ function fewest_broadcast(region, robots, shelters,		seen, i, qu, robots2, dist,
       print "done", dist > "/dev/stderr"
       return dist
     }
-
-    # print "remember state", pack_state("", robots) > "/dev/stderr"
-    seen[pack_state("", robots)] = ""
 
     for (drow = -1; drow <= 1; drow++) {
       for (dcol = -1; dcol <= 1; dcol++) {
@@ -69,13 +68,15 @@ function fewest_broadcast(region, robots, shelters,		seen, i, qu, robots2, dist,
           # print "move", drow, dcol, "robot", i, "moved from", robots[i][1], robots[i][2], "to", robots2[i][1], robots2[i][2] > "/dev/stderr"
         }
 
-        if (pack_state("", robots2) in seen) {
+        state2 = pack_state(robots2)
+        if (state2 in dists && dists[state2] < (dist + 1)) {
           # print "already seen", pack_state("", robots2) > "/dev/stderr"
           continue
         }
+        dists[state2] = dist + 1
 
         # print "enqueue state", pack_state(dist + 1, robots2) > "/dev/stderr"
-        queue::add(qu, pack_state(dist + 1, robots2))
+        queue::add(qu, state2)
       }
     }
   }

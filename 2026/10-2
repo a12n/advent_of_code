@@ -30,16 +30,21 @@ function finished(region, robots,		i) {
   return 1
 }
 
+function heuristic(robots, shelters) {
+  # TODO
+}
+
 function fewest_broadcast(region, robots, shelters,		state, state2, dists, i, qu, robots2, dist, drow, dcol) {
   delete dists
   delete robots2
+  delete qu
 
   state = pack_state(robots)
   dists[state] = 0
-  queue::add(qu, state)
+  priority_queue::add(qu, state, 0 + heuristic(robots, shelters))
 
-  while (queue::size(qu) != 0) {
-    state = queue::take(qu)
+  while (priority_queue::size(qu) != 0) {
+    state = priority_queue::take(qu)
     dist = dists[state]
     unpack_state(state, robots)
 
@@ -76,7 +81,7 @@ function fewest_broadcast(region, robots, shelters,		state, state2, dists, i, qu
         dists[state2] = dist + 1
 
         # print "enqueue state", pack_state(dist + 1, robots2) > "/dev/stderr"
-        queue::add(qu, state2)
+        priority_queue::add(qu, state2, dist + 1 + heuristic(robots2, shelters))
       }
     }
   }

@@ -41,6 +41,7 @@ function heuristic(robots, shelters,		i, hi, h, u) {
   return h
 }
 
+# FIXME: Takes ~5 min to find the solution for the puzzle input.
 function fewest_broadcast(region, robots, shelters,		state, state2, dists, i, qu, robots2, dist, drow, dcol) {
   delete dists
   delete robots2

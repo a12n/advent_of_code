@@ -41,10 +41,10 @@ function heuristic(robots, shelters,		i, hi, h, u) {
 }
 
 # FIXME: Takes ~5 min to find the solution for the puzzle input.
-function fewest_broadcast(region, robots, shelters,		state, state2, dists, i, qu, robots2, dist, drow, dcol) {
+function fewest_instructions(region, robots, shelters,		state, state2, dists, i, qu, robots2, dist, drow, dcol) {
   delete dists
-  delete robots2
   delete qu
+  delete robots2
 
   state = pack_state(robots)
   dists[state] = 0
@@ -110,7 +110,7 @@ function broadcast_robots(region,		row, col, i, robots, shelters) {
     }
   }
 
-  return fewest_broadcast(region, robots, shelters)
+  return fewest_instructions(region, robots, shelters)
 }
 
 END {

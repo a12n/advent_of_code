@@ -31,15 +31,12 @@ function finished(region, robots,		i) {
   return 1
 }
 
-# Minimal taxicab distance from all robot/shelter pairs.
+# Maximal taxicab distance from all robot/shelter pairs.
 function heuristic(robots, shelters,		i, hi, h, u) {
   for (i = 1; i <= length(robots); i++) {
     copy(shelters[i], u)
     axpy(-1, robots[i], u)
-    hi = asum(u)
-    if (h == "" || hi < h) {
-      h = hi
-    }
+    h = max(h, asum(u))
   }
   return h
 }

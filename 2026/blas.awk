@@ -1,5 +1,7 @@
 @include "aoc"
 
+@namespace "blas"
+
 function axpy(a, x, y) {
   y[1] += a * x[1]
   y[2] += a * x[2]
@@ -16,7 +18,7 @@ function copy(x, y) {
 }
 
 function asum(x) {
-  return abs(x[1]) + abs(x[2])
+  return awk::abs(x[1]) + awk::abs(x[2])
 }
 
 function rot(x, y, c, s,		tmp) {

@@ -6,8 +6,8 @@ function move_robots(region, robots, shelters,		sum, i, robot, shelter) {
   for (i in robots) {
     delete robot
     delete shelter
-    copy(robots[i], robot[1])
-    copy(shelters[i], shelter[1])
+    blas::copy(robots[i], robot[1])
+    blas::copy(shelters[i], shelter[1])
     sum += fewest_instructions(region, robot, shelter)
   }
   return sum

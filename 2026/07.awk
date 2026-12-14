@@ -69,7 +69,7 @@ function locate(x, p,		path, a, b, q) {
 
   if (x in at) {
     print "locate" path ":", fmt_at(x) > "/dev/stderr"
-    copy(at[x], p)
+    blas::copy(at[x], p)
     return 1
   }
 
@@ -77,8 +77,8 @@ function locate(x, p,		path, a, b, q) {
     for (a in from[x]) {
       print "locate" path ":", fmt_from(x, a) > "/dev/stderr"
       if (locate(a, p, path)) {
-        axpy(1, from[x][a], p)
-        copy(p, at[x])
+        blas::axpy(1, from[x][a], p)
+        blas::copy(p, at[x])
         print "locate" path ":", fmt_pos(p) > "/dev/stderr"
         return 1
       }
@@ -92,9 +92,9 @@ function locate(x, p,		path, a, b, q) {
         print "locate" path ":", fmt_between(x, a, b) > "/dev/stderr"
         if (locate(a, p, path) &&
             locate(b, q, path)) {
-          axpy(1, q, p)
-          scal(1/2, p)
-          copy(p, at[x])
+          blas::axpy(1, q, p)
+          blas::scal(1/2, p)
+          blas::copy(p, at[x])
           print "locate" path ":", fmt_pos(p) > "/dev/stderr"
           return 1
         }
@@ -108,9 +108,9 @@ function locate(x, p,		path, a, b, q) {
         print "locate" path ":", fmt_lincomb(x, a, b) > "/dev/stderr"
         if (locate(a, p, path) &&
             locate(b, q, path)) {
-          scal(2, p)
-          axpy(-1, q, p)
-          copy(p, at[x])
+          blas::scal(2, p)
+          blas::axpy(-1, q, p)
+          blas::copy(p, at[x])
           print "locate" path ":", fmt_pos(p) > "/dev/stderr"
           return 1
         }

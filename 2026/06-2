@@ -55,17 +55,17 @@ function match_orientation(u, v, s, t, p, q,		rot, flip) {
         return
       }
 
-      rot_ccw(s, s)
-      rot_ccw(t, t)
-      rot_ccw(p, p)
-      rot_ccw(q, q)
+      blas::rot_ccw(s, s)
+      blas::rot_ccw(t, t)
+      blas::rot_ccw(p, p)
+      blas::rot_ccw(q, q)
     }
 
     # Revert the rotation
-    rot_ccw(s, s)
-    rot_ccw(t, t)
-    rot_ccw(p, p)
-    rot_ccw(q, q)
+    blas::rot_ccw(s, s)
+    blas::rot_ccw(t, t)
+    blas::rot_ccw(p, p)
+    blas::rot_ccw(q, q)
   }
 
   # Revert the flip
@@ -83,8 +83,8 @@ ENDFILE {
   print "expected", "points", o[1] "," o[2], u[1] "," u[2], v[1] "," v[2] > "/dev/stderr"
   # Make a set of vectors from the differences of (2 - 1) and (3 - 1)
   # points.
-  axpy(-1, o, u)
-  axpy(-1, o, v)
+  blas::axpy(-1, o, u)
+  blas::axpy(-1, o, v)
   print "expected", "basis", u[1] "," u[2], v[1] "," v[2] > "/dev/stderr"
 
   # Reconstruct the grid and locate points 1, 2, 3 and L
@@ -110,8 +110,8 @@ ENDFILE {
 
   # Make basis from grid points 1, 2 and 3
   print "actual", "points", p[1] "," p[2], s[1] "," s[2], t[1] "," t[2] > "/dev/stderr"
-  axpy(-1, p, s)
-  axpy(-1, p, t)
+  blas::axpy(-1, p, s)
+  blas::axpy(-1, p, t)
   print "actual", "basis", s[1] "," s[2], t[1] "," t[2] > "/dev/stderr"
   print "actual", "light", q[1] "," q[2] > "/dev/stderr"
 
@@ -122,8 +122,8 @@ ENDFILE {
   print "rotated", "light", q[1] "," q[2] > "/dev/stderr"
 
   # Find out the translation
-  axpy(-1, p, o)
-  axpy(1, o, q)
+  blas::axpy(-1, p, o)
+  blas::axpy(1, o, q)
 
   # Rotated and translated light
   print q[1] "," q[2]

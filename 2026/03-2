@@ -65,14 +65,14 @@ function n_squares(row, col,		n) { # A
       dir[1] = pos[1] - col
       dir[2] = pos[2] - row
 
-      rot_cw(dir, dir)
-      axpy(1, dir, pos)
+      blas::rot_cw(dir, dir)
+      blas::axpy(1, dir, pos)
       if (!(pos[2] in grid && pos[1] in grid[pos[2]])) { # C
         continue
       }
 
-      rot_cw(dir, dir)
-      axpy(1, dir, pos)
+      blas::rot_cw(dir, dir)
+      blas::axpy(1, dir, pos)
       if (!(pos[2] in grid && pos[1] in grid[pos[2]])) { # D
         continue
       }

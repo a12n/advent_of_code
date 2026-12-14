@@ -33,9 +33,9 @@ function finished(robots, shelters,		i) {
 # Maximal taxicab distance from all robot/shelter pairs.
 function heuristic(robots, shelters,		i, hi, h, u) {
   for (i in robots) {
-    copy(shelters[i], u)
-    axpy(-1, robots[i], u)
-    h = max(h, asum(u))
+    blas::copy(shelters[i], u)
+    blas::axpy(-1, robots[i], u)
+    h = max(h, blas::asum(u))
   }
   return h
 }

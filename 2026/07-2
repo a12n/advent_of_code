@@ -14,7 +14,7 @@ function derive_same_from(		x, a, y, b) {
               (a == b) &&
               (from[x][a][1] == from[y][b][1] &&
                from[x][a][2] == from[y][b][2])) {
-            scal(0, from[x][y])
+            blas::scal(0, from[x][y])
             print fmt_from(x, y) > "/dev/stderr"
           }
 
@@ -30,7 +30,7 @@ function derive_rcp_from(		x, a) {
   # If X = A + α, then A = X - α
   for (x in from) {
     for (a in from[x]) {
-      axpy(-1, from[x][a], from[a][x])
+      blas::axpy(-1, from[x][a], from[a][x])
       print fmt_from(a, x) > "/dev/stderr"
     }
   }
@@ -71,7 +71,7 @@ function derive_overlap_between(		x, a, b, y, c, d) {
               if (y != x &&
                   ((a == c && b == d) ||
                    (a == d && b == c))) {
-                scal(0, from[x][y])
+                blas::scal(0, from[x][y])
                 print fmt_from(x, y) > "/dev/stderr"
               }
 
@@ -80,11 +80,11 @@ function derive_overlap_between(		x, a, b, y, c, d) {
               # "WWMN is between GWWJK and TBDQS"
               if (y == x) {
                 if (a == c && b != d) {
-                  scal(0, from[b][d])
+                  blas::scal(0, from[b][d])
                   print fmt_from(b, d) > "/dev/stderr"
                 }
                 if (a == d && b != c) {
-                  scal(0, from[b][c])
+                  blas::scal(0, from[b][c])
                   print fmt_from(b, c) > "/dev/stderr"
                 }
               }

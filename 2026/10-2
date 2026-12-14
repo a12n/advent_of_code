@@ -1,6 +1,7 @@
 #!/usr/bin/gawk -E
 
 @include "10"
+@include "blas"
 @include "queue"
 
 function pack_state(robots,		i, s) {
@@ -30,8 +31,17 @@ function finished(region, robots,		i) {
   return 1
 }
 
-function heuristic(robots, shelters) {
-  # TODO
+# Minimal taxicab distance from all robot/shelter pairs.
+function heuristic(robots, shelters,		i, hi, h, u) {
+  for (i = 1; i <= length(robots); i++) {
+    copy(shelters[i], u)
+    axpy(-1, robots[i], u)
+    hi = asum(u)
+    if (h == "" || hi < h) {
+      h = hi
+    }
+  }
+  return h
 }
 
 function fewest_broadcast(region, robots, shelters,		state, state2, dists, i, qu, robots2, dist, drow, dcol) {

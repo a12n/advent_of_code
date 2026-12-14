@@ -87,7 +87,7 @@ function fewest_instructions(region, robots, shelters,		state, state2, dists, i,
   }
 }
 
-function broadcast_robots(region,		row, col, i, robots, shelters) {
+function move_robots(region,		row, col, i, robots, shelters) {
   delete robots
   delete shelters
 
@@ -117,7 +117,7 @@ END {
   prod = 1
   for (reg in regions) {
     printf(reg ORS grid::format(regions[reg], format, ".")) > "/dev/stderr"
-    prod *= broadcast_robots(regions[reg])
+    prod *= move_robots(regions[reg])
   }
   print prod
 }

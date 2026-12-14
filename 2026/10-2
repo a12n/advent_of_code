@@ -20,9 +20,10 @@ function unpack_state(s, robots,		a, i) {
   }
 }
 
-function finished(region, robots,		i) {
+function finished(robots, shelters,		i) {
   for (i in robots) {
-    if (region[robots[i][1]][robots[i][2]] != "S") {
+    if (robots[i][1] != shelters[i][1] ||
+        robots[i][2] != shelters[i][2]) {
       return 0
     }
   }
@@ -56,7 +57,7 @@ function fewest_broadcast(region, robots, shelters,		state, state2, dists, i, qu
 
     # print "state", dist, "queue", queue::size(qu) > "/dev/stderr"
 
-    if (finished(region, robots)) {
+    if (finished(robots, shelters)) {
       print "done", dist > "/dev/stderr"
       return dist
     }

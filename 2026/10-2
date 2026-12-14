@@ -69,15 +69,13 @@ function fewest_broadcast(region, robots, shelters,		state, state2, dists, i, qu
         }
 
         for (i in robots) {
-          robots2[i][1] = robots[i][1]
-          robots2[i][2] = robots[i][2]
           if (grid::get(region, robots[i][1] + drow, robots[i][2] + dcol, "#") == "#") {
-            # print "move", drow, dcol, "robot", i, "can't move" > "/dev/stderr"
-            continue
+            robots2[i][1] = robots[i][1]
+            robots2[i][2] = robots[i][2]
+          } else {
+            robots2[i][1] = robots[i][1] + drow
+            robots2[i][2] = robots[i][2] + dcol
           }
-          robots2[i][1] += drow
-          robots2[i][2] += dcol
-          # print "move", drow, dcol, "robot", i, "moved from", robots[i][1], robots[i][2], "to", robots2[i][1], robots2[i][2] > "/dev/stderr"
         }
 
         state2 = pack_state(robots2)

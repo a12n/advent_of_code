@@ -1,63 +1,14 @@
 #!/usr/bin/gawk -E
 
 @include "10"
-@include "queue"
 
-function fewest_instructions(region, row, col, seen,		qu, state, dist, drow, dcol) {
-  queue::add(qu, 0 SUBSEP row SUBSEP col)
-
-  while (queue::size(qu) != 0) {
-    split(queue::take(qu), state, SUBSEP)
-    dist = state[1]
-    row = state[2]
-    col = state[3]
-
-    print "dist", dist, "row", row, "col", col, "tile", region[row][col] > "/dev/stderr"
-
-    if (region[row][col] == "S") {
-      print "done", dist > "/dev/stderr"
-      return dist
-    }
-
-    seen[row, col] = ""
-
-    for (drow = -1; drow <= 1; drow++) {
-      for (dcol = -1; dcol <= 1; dcol++) {
-        if (drow == dcol || drow == -dcol) {
-          continue
-        }
-
-        if ((row + drow, col + dcol) in seen) {
-          continue
-        }
-
-        if (grid::get(region, row + drow, col + dcol, "#") == "#") {
-          continue
-        }
-
-        queue::add(qu, (dist + 1) SUBSEP (row + drow) SUBSEP (col + dcol))
-      }
-    }
-  }
-}
-
-function move_robots(region,		row, col, sum, seen) {
-  delete seen
-  for (row in region) {
-    for (col in region[row]) {
-      if (region[row][col] == "@") {
-        sum += fewest_instructions(region, row, col, seen)
-      }
-    }
+function move_robots(region, robots, shelters,		sum, i, robot, shelter) {
+  for (i in robots) {
+    delete robot
+    delete shelter
+    copy(robots[i], robot[1])
+    copy(shelters[i], shelter[1])
+    sum += fewest_instructions(region, robot, shelter)
   }
   return sum
-}
-
-END {
-  prod = 1
-  for (reg in regions) {
-    printf(reg ORS grid::format(regions[reg], format, ".")) > "/dev/stderr"
-    prod *= move_robots(regions[reg])
-  }
-  print prod
 }

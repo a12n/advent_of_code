@@ -13,9 +13,7 @@ function pack_state(robots,		i, s) {
 }
 
 function unpack_state(s, robots,		a, i) {
-  if (split(s, a, ",") != (2 * length(robots))) {
-    exit 1
-  }
+  split(s, a, ",")
   for (i in robots) {
     robots[i][1] = a[2 * i - 1]
     robots[i][2] = a[2 * i]
